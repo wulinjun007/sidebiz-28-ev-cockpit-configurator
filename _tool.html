@@ -1,0 +1,19 @@
+<section id="tool" class="sec tool"><header class="sh"><span class="no">SPEC 00</span><h2>横评工具：选车、调权重、算落地价</h2><p class="lead">数据只来自官方公开页面。点格子右上角的编号，可以看到官方原文和采集日期。灰色斜纹格 = 官方页没写，留空待核验。</p></header>
+<div class="step"><h3><span class="sn">1</span>选车型（至少 2 款）</h3><div id="pick" class="picks"></div><p id="pickMsg" class="warn" role="status" aria-live="polite"></p></div>
+<div class="step"><div class="bar-h"><h3><span class="sn">2</span>参数并排</h3><label class="chk"><input type="checkbox" id="diffOnly"> 只看有差异的行</label><span id="specCount" class="nt"></span></div>
+<div class="tw spec-wrap" tabindex="0" role="region" aria-label="参数对比表，可横向滚动"><table id="spec" class="spec"></table></div></div>
+<div class="step grid2"><div><h3><span class="sn">3</span>按你在意的程度调权重</h3><p class="nt">0 = 不看，5 = 最在意。默认权重只是建议值。</p><div id="weights" class="weights"></div></div>
+<div><h3>加权排名</h3><ol id="scores" class="scores"></ol><p id="skipNote" class="nt"></p><div id="radar" class="radar"></div></div></div>
+<div class="step grid2 quote"><div><h3><span class="sn">4</span>选配与落地价</h3>
+<label for="qCar">车型</label><select id="qCar"></select><p id="qHint" class="nt"></p>
+<label for="qBase">车价（元，以官方为准）</label><input id="qBase" type="number" min="0" step="100" inputmode="numeric">
+<p class="lbl">选装（名称和价格按官方配置器填写）</p><div id="qOpts"></div><button type="button" id="qAdd" class="ghost">＋ 加一项选装</button>
+<div class="row3"><div><label for="q-discount">优惠（元）</label><input id="q-discount" type="number" min="0" step="100" inputmode="numeric"></div><div><label for="q-insurance">保险（元）</label><input id="q-insurance" type="number" min="0" step="100" inputmode="numeric"></div><div><label for="q-plate">上牌（元）</label><input id="q-plate" type="number" min="0" step="10" inputmode="numeric"></div></div>
+<div class="row3"><div><label for="q-other">其他（元）</label><input id="q-other" type="number" min="0" step="10" inputmode="numeric"></div><div><label for="qRate">购置税率 %（建议值）</label><input id="qRate" type="number" min="0" max="20" step="0.5"></div><div class="chkbox"><label class="chk"><input type="checkbox" id="qHalf"> 新能源减半（封顶 1.5 万）</label></div></div>
+<p class="nt">减半政策：购置日期在 2026-01-01 至 2027-12-31 的新能源汽车减半征收，每辆乘用车减税额不超过 1.5 万元 <a class="src" href="#src-tax">[5]</a>。计税价按 ÷1.13 换算是推断。</p></div>
+<div><h3>落地价明细</h3><div class="tw" tabindex="0" role="region" aria-label="落地价明细表"><table class="bill"><tbody id="qOut"></tbody></table></div><p id="qWarn" class="warn" role="status" aria-live="polite"></p>
+<figure class="side-img"><img id="img-swatch" alt="AI 生成：赛车绿、象牙白、石墨灰的漆面色卡和内饰面料样板" width="900" height="675" loading="lazy"><figcaption>AI 生成 · 选配面料示意</figcaption></figure></div></div>
+<div class="step exp"><h3><span class="sn">5</span>导出给家人看</h3><div class="btns"><button type="button" id="expCsv">导出 CSV</button><button type="button" id="expMd">导出 Markdown</button><button type="button" id="expJson">导出 JSON（含权重和报价）</button><button type="button" id="reset" class="ghost">清空本地记录</button></div><p id="expMsg" class="nt" role="status" aria-live="polite"></p>
+<p class="nt">所有输入只保存在你的浏览器里，不上传。导出的表格保留「待核验」原样，不填猜测值。</p></div>
+<figure class="band"><img id="img-cockpit" alt="AI 生成：深绿色皮革仪表台下方的一排镀铬物理拨杆，上方是只有灰色色块的屏幕" width="900" height="675" loading="lazy"><figcaption>AI 生成 · 无品牌座舱示意。「空调物理按键」这一项目前只有 1 款车的官网写明</figcaption></figure>
+</section>

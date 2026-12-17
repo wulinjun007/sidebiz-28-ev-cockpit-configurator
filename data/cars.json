@@ -1,0 +1,567 @@
+{
+ "version": "2026-12-17",
+ "tz": "Asia/Shanghai",
+ "notice": "参数只摘自官方公开页面，价格以官方为准；未写明的项留空并标「待核验」。不构成购车建议。",
+ "sources": {
+  "su7": {
+   "id": "su7",
+   "url": "https://www.xiaomiev.com/su7",
+   "title": "小米汽车官网 新一代 SU7 车型页",
+   "robots": "robots.txt 返回 404（未声明禁止）；页面 meta noindex，仅单次访问不做抓取",
+   "date": "2026-12-17",
+   "snapshot": "sources/snapshots/xiaomi-su7.md"
+  },
+  "l6": {
+   "id": "l6",
+   "url": "https://www.lixiang.com/l6",
+   "title": "理想汽车官网 新一代理想 L6 车型页",
+   "robots": "robots.txt：User-agent:* 无 Disallow",
+   "date": "2026-12-17",
+   "snapshot": "sources/snapshots/lixiang_com_l6.md"
+  },
+  "ex30": {
+   "id": "ex30",
+   "url": "https://www.volvocars.com/intl/cars/ex30-electric/specifications/",
+   "title": "Volvo Cars International EX30 Specifications（国际站）",
+   "robots": "robots.txt 未禁止 /intl/cars/",
+   "date": "2026-12-17",
+   "snapshot": "sources/snapshots/volvo-ex30-specs.md"
+  },
+  "p2": {
+   "id": "p2",
+   "url": "https://www.polestar.com/global/polestar-2/specifications/",
+   "title": "Polestar 2 Tech Specs（global 站）",
+   "robots": "robots.txt：Allow: /",
+   "date": "2026-12-17",
+   "snapshot": "sources/snapshots/polestar-2-specs.md"
+  },
+  "tax": {
+   "id": "tax",
+   "url": "https://www.gov.cn/zhengce/zhengceku/202306/content_6887734.htm",
+   "title": "财政部 税务总局 工业和信息化部公告2023年第10号（中国政府网）",
+   "robots": "政府公开文件",
+   "date": "2026-12-17",
+   "snapshot": "sources/snapshots/gov-nev-purchase-tax-2023-10.md"
+  }
+ },
+ "fields": [
+  {
+   "key": "price",
+   "label": "官方起售价",
+   "unit": "元",
+   "kind": "num",
+   "better": "low"
+  },
+  {
+   "key": "center",
+   "label": "中控 / 主屏",
+   "unit": "英寸",
+   "kind": "num",
+   "better": "high"
+  },
+  {
+   "key": "driver",
+   "label": "仪表屏",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "rear",
+   "label": "后排屏",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "chip",
+   "label": "座舱芯片",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "os",
+   "label": "车机系统",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "voice",
+   "label": "语音助手",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "lidar",
+   "label": "激光雷达",
+   "unit": "",
+   "kind": "bool",
+   "better": "high"
+  },
+  {
+   "key": "adas",
+   "label": "辅助驾驶芯片 / 算力",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "speakers",
+   "label": "扬声器（最高配）",
+   "unit": "个",
+   "kind": "num",
+   "better": "high"
+  },
+  {
+   "key": "range",
+   "label": "续航（最高版本）",
+   "unit": "km",
+   "kind": "num",
+   "better": "high",
+   "cycleKey": true
+  },
+  {
+   "key": "accel",
+   "label": "0–100 km/h（最快版本）",
+   "unit": "秒",
+   "kind": "num",
+   "better": "low"
+  },
+  {
+   "key": "buttons",
+   "label": "空调物理按键",
+   "unit": "",
+   "kind": "bool",
+   "better": "high"
+  },
+  {
+   "key": "carplay",
+   "label": "Apple CarPlay",
+   "unit": "",
+   "kind": "text"
+  },
+  {
+   "key": "ota",
+   "label": "OTA 升级",
+   "unit": "",
+   "kind": "bool",
+   "better": "high"
+  }
+ ],
+ "cars": [
+  {
+   "id": "su7",
+   "name": "小米 SU7（新一代）",
+   "brand": "小米汽车",
+   "market": "中国大陆",
+   "energy": "纯电",
+   "src": "su7",
+   "specs": {
+    "price": {
+     "v": 219900,
+     "src": "su7",
+     "quote": "21.99万起",
+     "note": "起售价，以官方为准",
+     "date": "2026-12-17"
+    },
+    "center": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "driver": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "rear": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "chip": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "os": {
+     "v": "Xiaomi HyperOS 澎湃智能座舱",
+     "src": "su7",
+     "quote": "小米澎湃智能座舱 … 了解Xiaomi HyperOS 澎湃智能座舱",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "voice": {
+     "v": "小爱语音大模型",
+     "src": "su7",
+     "quote": "行业领先的小爱语音大模型，结合全车感知能力",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "lidar": {
+     "v": true,
+     "src": "su7",
+     "quote": "全系标配激光雷达",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "adas": {
+     "v": "700TOPS 辅助驾驶算力（芯片型号未写明）",
+     "src": "su7",
+     "quote": "全系标配700TOPS辅助驾驶算力",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "speakers": {
+     "v": 25,
+     "src": "su7",
+     "quote": "标准版/Pro版升级14扬声器，Max版标配25扬声器",
+     "note": "标准版/Pro 14 个",
+     "date": "2026-12-17"
+    },
+    "range": {
+     "v": 902,
+     "src": "su7",
+     "quote": "CLTC续航里程最长可达902km",
+     "note": "最长版本",
+     "date": "2026-12-17",
+     "cycle": "CLTC"
+    },
+    "accel": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "buttons": {
+     "v": true,
+     "src": "su7",
+     "quote": "横向物理按键布局，可调节空调温度、风量，支持自定义功能",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "carplay": {
+     "v": null,
+     "status": "待核验",
+     "note": "官网写「苹果用户…体验持续提升」，未写明 CarPlay"
+    },
+    "ota": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    }
+   }
+  },
+  {
+   "id": "l6",
+   "name": "理想 L6（新一代）",
+   "brand": "理想汽车",
+   "market": "中国大陆",
+   "energy": "增程",
+   "src": "l6",
+   "specs": {
+    "price": {
+     "v": 249800,
+     "src": "l6",
+     "quote": "新一代理想L6 全国统一零售价 24.98 万元",
+     "note": "以官方为准",
+     "date": "2026-12-17"
+    },
+    "center": {
+     "v": 29,
+     "src": "l6",
+     "quote": "29英寸6K全景屏",
+     "note": "一体式全景屏，不是单块中控屏，比较时注意",
+     "date": "2026-12-17"
+    },
+    "driver": {
+     "v": null,
+     "status": "待核验",
+     "note": "全景屏一体化，官方未单列仪表"
+    },
+    "rear": {
+     "v": "21 英寸 4K 娱乐屏",
+     "src": "l6",
+     "quote": "二排21英寸超级大屏，4K分辨率",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "chip": {
+     "v": "高通 8797",
+     "src": "l6",
+     "quote": "车机芯片 高通8797",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "os": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "voice": {
+     "v": null,
+     "status": "待核验",
+     "note": "官网仅写冰箱支持语音开启"
+    },
+    "lidar": {
+     "v": true,
+     "src": "l6",
+     "quote": "激光雷达 ATL-P高性能",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "adas": {
+     "v": "马赫 M100 芯片（算力未写明）",
+     "src": "l6",
+     "quote": "自研芯片 马赫M100芯片",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "speakers": {
+     "v": 19,
+     "src": "l6",
+     "quote": "全车19个扬声器，峰值总功率1920W",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "range": {
+     "v": 300,
+     "src": "l6",
+     "quote": "CLTC纯电续航 300公里 / CLTC综合续航 1250公里",
+     "note": "增程车：这里填纯电续航；综合 1250 km",
+     "date": "2026-12-17",
+     "cycle": "CLTC 纯电"
+    },
+    "accel": {
+     "v": 5.4,
+     "src": "l6",
+     "quote": "智能全时四驱，5.4秒百公里加速",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "buttons": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "carplay": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "ota": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    }
+   }
+  },
+  {
+   "id": "ex30",
+   "name": "Volvo EX30",
+   "brand": "Volvo Cars",
+   "market": "国际站（非中国大陆配置）",
+   "energy": "纯电",
+   "src": "ex30",
+   "specs": {
+    "price": {
+     "v": null,
+     "status": "待核验",
+     "note": "国际站无人民币价格"
+    },
+    "center": {
+     "v": 12.3,
+     "src": "ex30",
+     "quote": "12.3-inch centre display",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "driver": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "rear": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "chip": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "os": {
+     "v": "Google built-in",
+     "src": "ex30",
+     "quote": "Google built-in",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "voice": {
+     "v": null,
+     "status": "待核验",
+     "note": "页面只写 Google built-in，未单列语音助手"
+    },
+    "lidar": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "adas": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "speakers": {
+     "v": null,
+     "status": "待核验",
+     "note": "列出 Harman Kardon Premium Sound，未写数量"
+    },
+    "range": {
+     "v": 475,
+     "src": "ex30",
+     "quote": "P3 Long Range Electric — Electric range (combined) — Up to 475 km",
+     "note": "WLTP 综合，最高版本",
+     "date": "2026-12-17",
+     "cycle": "WLTP"
+    },
+    "accel": {
+     "v": 3.6,
+     "src": "ex30",
+     "quote": "P8 AWD Electric — 0-100 km/h 3.6 s",
+     "note": "最快版本；P3 为 8.6 s",
+     "date": "2026-12-17"
+    },
+    "buttons": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "carplay": {
+     "v": "无线 CarPlay / Android Auto",
+     "src": "ex30",
+     "quote": "Wireless Apple CarPlay and Android Auto",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "ota": {
+     "v": true,
+     "src": "ex30",
+     "quote": "Over-the-air updates (OTA)",
+     "note": "",
+     "date": "2026-12-17"
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Polestar 2",
+   "brand": "Polestar",
+   "market": "global 站（非中国大陆配置）",
+   "energy": "纯电",
+   "src": "p2",
+   "specs": {
+    "price": {
+     "v": null,
+     "status": "待核验",
+     "note": "global 站无人民币价格"
+    },
+    "center": {
+     "v": 11.2,
+     "src": "p2",
+     "quote": "Centre display 11,2\" display area LCD screen",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "driver": {
+     "v": "12.3 英寸 LCD",
+     "src": "p2",
+     "quote": "Driver display 12,3\" display area LCD screen",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "rear": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "chip": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "os": {
+     "v": "Android Automotive OS（Polestar 界面）",
+     "src": "p2",
+     "quote": "Androidᵀᴹ Automotive OS / Polestar-developed interface",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "voice": {
+     "v": "Google Assistant（列在 Connected services plus 应用中）",
+     "src": "p2",
+     "quote": "Plus allows access to third party apps from Google Play³, such as … Google Assistant³",
+     "note": "可用性受地区与订阅影响",
+     "date": "2026-12-17"
+    },
+    "lidar": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "adas": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "speakers": {
+     "v": 14,
+     "src": "p2",
+     "quote": "Bowers & Wilkins 1350-watt amplifier 14 interior speakers",
+     "note": "标准 8 个 / Plus 13 个",
+     "date": "2026-12-17"
+    },
+    "range": {
+     "v": 659,
+     "src": "p2",
+     "quote": "Long range Single motor — Range² 659 km",
+     "note": "WLTP，最高版本",
+     "date": "2026-12-17",
+     "cycle": "WLTP"
+    },
+    "accel": {
+     "v": 4.2,
+     "src": "p2",
+     "quote": "Long range Dual motor with Performance pack — 0-100 km/h 4.2 seconds",
+     "note": "最快版本",
+     "date": "2026-12-17"
+    },
+    "buttons": {
+     "v": null,
+     "status": "待核验",
+     "note": "官方页未写明"
+    },
+    "carplay": {
+     "v": "有线 CarPlay",
+     "src": "p2",
+     "quote": "Apple CarPlay (wired)³",
+     "note": "",
+     "date": "2026-12-17"
+    },
+    "ota": {
+     "v": true,
+     "src": "p2",
+     "quote": "Over-the-air (OTA) updates",
+     "note": "",
+     "date": "2026-12-17"
+    }
+   }
+  }
+ ],
+ "tax": {
+  "rule": "购置日期 2026-01-01 至 2027-12-31 的新能源汽车减半征收车辆购置税，每辆新能源乘用车减税额不超过 1.5 万元",
+  "src": "tax",
+  "cap": 15000,
+  "defaultRate": 0.1,
+  "rateNote": "10% 为建议默认值，以税务机关核定为准",
+  "vatDivisor": 1.13,
+  "vatNote": "计税价按 含税价÷1.13 换算（推断，按 13% 增值税）"
+ }
+}
