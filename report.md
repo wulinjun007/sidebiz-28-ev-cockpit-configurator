@@ -117,39 +117,21 @@
 
 | # | 仓库 | commit | 日期（上海） | ★ | 许可 | 分项 | 总分 | 状态 | 可移植机制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | ajv-validator/ajv | f177fe3 | 2026-04-24 21:46 | 14,902 | MIT
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 23 | 34/27/16/8 | 85 | 实测通过 | JSON Schema 校验：有值必须带出处和日期，否则拒收 |
+| 1 | ajv-validator/ajv | f177fe3 | 2026-04-24 21:46 | 14,902 | MIT | 34/27/16/8 | 85 | 实测通过 | JSON Schema 校验：有值必须带出处和日期，否则拒收 |
 | 2 | chartjs/Chart.js | 027cc91 | 2026-12-07 02:04 | 67,865 | MIT | 33/27/13/10 | 83 | 实测通过 | 雷达图：spanGaps:false 让缺值断开而不是画成 0 |
 | 3 | mholt/PapaParse | 86676d1 | 2026-12-14 18:41 | 13,615 | MIT | 32/28/14/9 | 83 | 实测通过 | CSV 解析：导出的中文、逗号、引号能原样读回 |
-| 4 | dgtlmoon/changedetection.io | 6d7089f | 2026-12-17 02:09 | 36,474 | Apache-2.0
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 24 | 34/20/17/9 | 80 | 源码或文档可见 | 监控网页变化并提醒：盯官方配置页，参数变了再更新 |
-| 5 | frictionlessdata/frictionless-py | a89290d | 2026-11-24 19:54 | 864 | MIT
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 32 | 30/24/15/9 | 78 | 源码或文档可见 | 数据包 + 表结构描述，适合把数据文件做成可交付的数据包 |
-| 6 | apache/echarts | 51b1f21 | 2026-12-16 03:12 | 67,966 | Apache-2.0
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 51 | 30/25/12/10 | 77 | 源码或文档可见 | 大数据量图表和雷达图，车型多时可替换 |
+| 4 | dgtlmoon/changedetection.io | 6d7089f | 2026-12-17 02:09 | 36,474 | Apache-2.0 | 34/20/17/9 | 80 | 源码或文档可见 | 监控网页变化并提醒：盯官方配置页，参数变了再更新 |
+| 5 | frictionlessdata/frictionless-py | a89290d | 2026-11-24 19:54 | 864 | MIT | 30/24/15/9 | 78 | 源码或文档可见 | 数据包 + 表结构描述，适合把数据文件做成可交付的数据包 |
+| 6 | apache/echarts | 51b1f21 | 2026-12-16 03:12 | 67,966 | Apache-2.0 | 30/25/12/10 | 77 | 源码或文档可见 | 大数据量图表和雷达图，车型多时可替换 |
 | 7 | observablehq/plot | fddb8ce | 2026-12-13 05:06 | 5,463 | ISC | 27/25/12/10 | 74 | 源码或文档可见 | 用少量代码做探索性图表，适合内部分析 |
 | 8 | tabulator-tables/tabulator | 6a77caf | 2026-12-12 03:51 | 7,842 | MIT | 28/26/11/9 | 74 | 源码或文档可见 | 可排序、冻结列的表格，车型超过 10 款时用 |
-| 9 | simonw/datasette | 1b5acfa | 2026-12-17 00:07 | 11,823 | Apache-2.0
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 17 | 26/20/14/10 | 70 | 源码或文档可见 | 把数据发布成可查询网页 + API，适合数据量 ×100 时 |
+| 9 | simonw/datasette | 1b5acfa | 2026-12-17 00:07 | 11,823 | Apache-2.0 | 26/20/14/10 | 70 | 源码或文档可见 | 把数据发布成可查询网页 + API，适合数据量 ×100 时 |
 | 10 | simonw/shot-scraper | f14311d | 2026-12-08 05:52 | 2,641 | Apache-2.0 | 24/20/15/9 | 68 | 源码或文档可见 | 命令行给官方页截图存档，作为出处证据 |
-| 11 | vega/vega-lite | 3b5f5d4 | 2026-12-08 12:03 | 5,587 | BSD-3-Clause
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 23 | 25/23/11/9 | 68 | 源码或文档可见 | 声明式图表语法，图表配置可以随数据一起存 |
+| 11 | vega/vega-lite | 3b5f5d4 | 2026-12-08 12:03 | 5,587 | BSD-3-Clause | 25/23/11/9 | 68 | 源码或文档可见 | 声明式图表语法，图表配置可以随数据一起存 |
 | 12 | frappe/charts | be86503 | 2026-11-23 17:22 | 15,117 | MIT | 26/24/10/7 | 67 | 源码或文档可见 | 零依赖轻量图表 |
-| 13 | microsoft/playwright | d4b2d94 | 2026-12-17 09:43 | 102,689 | Apache-2.0
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 22 | 18/22/16/10 | 66 | 实测通过 | 浏览器自动测试：本页 t4 用它跑交互和 390px 检查 |
-| 14 | simonw/git-history | f6bf5e2 | 2025-12-22 04:19 | 228 | Apache-2.0
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 21 | 22/20/16/6 | 64 | 源码或文档可见 | 把数据文件的 git 历史变成可查询的变化记录 |
-| 15 | dequelabs/axe-core | 2c38c3e | 2026-12-15 22:45 | 8,031 | MPL-2.0
-access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
-x-ratelimit-remaining: 42 | 18/22/14/9 | 63 | 实测通过 | 可访问性检查 |
+| 13 | microsoft/playwright | d4b2d94 | 2026-12-17 09:43 | 102,689 | Apache-2.0 | 18/22/16/10 | 66 | 实测通过 | 浏览器自动测试：本页 t4 用它跑交互和 390px 检查 |
+| 14 | simonw/git-history | f6bf5e2 | 2025-12-22 04:19 | 228 | Apache-2.0 | 22/20/16/6 | 64 | 源码或文档可见 | 把数据文件的 git 历史变成可查询的变化记录 |
+| 15 | dequelabs/axe-core | 2c38c3e | 2026-12-15 22:45 | 8,031 | MPL-2.0 | 18/22/14/9 | 63 | 实测通过 | 可访问性检查 |
 
 每个仓库的评分卡：diagrams/repo-NN.svg；三分支图：diagrams/three-branch.svg
 
@@ -202,7 +184,7 @@ docker run -d --restart always -p 127.0.0.1:5000:5000 -v datastore-volume:/datas
 - 评分：权重滑杆、加权排名、数据覆盖率、雷达图（缺值断开）
 - 选配：车价 + 选装 − 优惠 → 购置税（减半封顶）→ 保险/上牌/其他
 - 导出：CSV / Markdown / JSON；本地存储
-- AI 生成图片 3 张：media/hero-ai.jpg、media/cockpit-ai.jpg、media/swatch-ai.jpg（页面已标「AI 生成」；原图留在本地目录，页面用的是内嵌在 assets/img-data.js 里的压缩版）
+- AI 生成图片 3 张：media/hero-ai.jpg、media/cockpit-ai.jpg、media/swatch-ai.jpg（页面已标「AI 生成」）
 
 
 ## 06 100 倍放大

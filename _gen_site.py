@@ -18,7 +18,7 @@ for r in RAW["repos"]:
     name = "tabulator-tables/tabulator" if r["name"] == "olifolkerd/tabulator" else r["name"]
     if name not in REPO_META: continue
     biz, co, run, mt, status, mech, trial = REPO_META[name]
-    lic = LIC_FIX.get(name) or r["lic"].split(" | ")[0].strip()
+    lic = LIC_FIX.get(name) or r["lic"].split(" | ")[0].split("\n")[0].strip()
     repos.append(dict(name=name, stars=STAR_FIX.get(name, r.get("stars")), lic=lic, sha=r["sha"], date=sh(r["date"]), msg=r["msg"], biz=biz, co=co, run=run, mt=mt, score=biz + co + run + mt, status=status, mech=mech, trial=trial))
 repos.sort(key=lambda x: (-x["score"], x["name"]))
 for i, r in enumerate(repos): r["rank"] = i + 1
