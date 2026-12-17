@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-17T03:21:21.049Z",
+ "lib": "ajv@8.20.0",
+ "pass": 4,
+ "total": 4,
+ "results": [
+  {
+   "name": "当前数据通过校验",
+   "pass": true,
+   "errors": null
+  },
+  {
+   "name": "编一个没有出处的加速值 → 被拒",
+   "pass": true,
+   "errors": 5
+  },
+  {
+   "name": "待核验写成猜测 → 被拒",
+   "pass": true,
+   "errors": 6
+  },
+  {
+   "name": "采集日期格式不对 → 被拒",
+   "pass": true,
+   "errors": 4
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "at": "2026-12-17T03:21:36.911Z",
+ "at_sh": "2026-12-17 11:21",
+ "base": "http://127.0.0.1:44979/",
+ "axe": "4.14.1",
+ "pass": 29,
+ "total": 29,
+ "groups": [
+  {
+   "name": "t4a 横评表与出处",
+   "pass": 8,
+   "total": 8,
+   "fails": []
+  },
+  {
+   "name": "t4b 权重与评分",
+   "pass": 3,
+   "total": 3,
+   "fails": []
+  },
+  {
+   "name": "t4c 落地价计算",
+   "pass": 6,
+   "total": 6,
+   "fails": []
+  },
+  {
+   "name": "t4d 导出与本地保存",
+   "pass": 4,
+   "total": 4,
+   "fails": []
+  },
+  {
+   "name": "t4e 页面结构与图片",
+   "pass": 4,
+   "total": 4,
+   "fails": []
+  },
+  {
+   "name": "t4f axe 可访问性",
+   "pass": 1,
+   "total": 1,
+   "fails": []
+  },
+  {
+   "name": "t4g 390px 宽度",
+   "pass": 3,
+   "total": 3,
+   "fails": []
+  }
+ ]
+}

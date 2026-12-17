@@ -1,0 +1,46 @@
+{
+ "at": "2026-12-17T03:21:21.108Z",
+ "lib": "papaparse@5.7.2",
+ "pass": 6,
+ "total": 6,
+ "results": [
+  {
+   "name": "无解析错误",
+   "pass": true,
+   "got": []
+  },
+  {
+   "name": "16 行 × 6 列",
+   "pass": true,
+   "got": [
+    16,
+    6
+   ]
+  },
+  {
+   "name": "表头车型名原样",
+   "pass": true,
+   "got": "小米 SU7（新一代）"
+  },
+  {
+   "name": "含逗号/括号的单元格原样读回",
+   "pass": true,
+   "got": "Android Automotive OS（Polestar 界面）"
+  },
+  {
+   "name": "国际站价格保持待核验",
+   "pass": true,
+   "got": [
+    "219,900 元",
+    "249,800 元",
+    "待核验",
+    "待核验"
+   ]
+  },
+  {
+   "name": "出处列含官方 URL 与采集日期",
+   "pass": true,
+   "got": "小米 SU7（新一代）:https://www.xiaomiev.com/su7 @2026-12-17 | 理想 L6（新一代）:https://www.li"
+  }
+ ]
+}

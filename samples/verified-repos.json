@@ -1,0 +1,170 @@
+{
+ "queriedAt": "2026-12-17 10:37 上海时间",
+ "via": "GitHub connector search+list_commits; license via curl api.github.com (flock)；Chart.js/plot/frappe/tabulator/PapaParse/shot-scraper 的许可证因公开 API 限流改读仓库 LICENSE 原文",
+ "included": [
+  {
+   "rank": 1,
+   "name": "ajv-validator/ajv",
+   "stars": 14902,
+   "lic": "MIT\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 23",
+   "sha": "f177fe3",
+   "date": "2026-04-24 21:46",
+   "score": 85,
+   "status": "实测通过"
+  },
+  {
+   "rank": 2,
+   "name": "chartjs/Chart.js",
+   "stars": 67865,
+   "lic": "MIT",
+   "sha": "027cc91",
+   "date": "2026-12-07 02:04",
+   "score": 83,
+   "status": "实测通过"
+  },
+  {
+   "rank": 3,
+   "name": "mholt/PapaParse",
+   "stars": 13615,
+   "lic": "MIT",
+   "sha": "86676d1",
+   "date": "2026-12-14 18:41",
+   "score": 83,
+   "status": "实测通过"
+  },
+  {
+   "rank": 4,
+   "name": "dgtlmoon/changedetection.io",
+   "stars": 36474,
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 24",
+   "sha": "6d7089f",
+   "date": "2026-12-17 02:09",
+   "score": 80,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 5,
+   "name": "frictionlessdata/frictionless-py",
+   "stars": 864,
+   "lic": "MIT\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 32",
+   "sha": "a89290d",
+   "date": "2026-11-24 19:54",
+   "score": 78,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 6,
+   "name": "apache/echarts",
+   "stars": 67966,
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 51",
+   "sha": "51b1f21",
+   "date": "2026-12-16 03:12",
+   "score": 77,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 7,
+   "name": "observablehq/plot",
+   "stars": 5463,
+   "lic": "ISC",
+   "sha": "fddb8ce",
+   "date": "2026-12-13 05:06",
+   "score": 74,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 8,
+   "name": "tabulator-tables/tabulator",
+   "stars": 7842,
+   "lic": "MIT",
+   "sha": "6a77caf",
+   "date": "2026-12-12 03:51",
+   "score": 74,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 9,
+   "name": "simonw/datasette",
+   "stars": 11823,
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 17",
+   "sha": "1b5acfa",
+   "date": "2026-12-17 00:07",
+   "score": 70,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 10,
+   "name": "simonw/shot-scraper",
+   "stars": 2641,
+   "lic": "Apache-2.0",
+   "sha": "f14311d",
+   "date": "2026-12-08 05:52",
+   "score": 68,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 11,
+   "name": "vega/vega-lite",
+   "stars": 5587,
+   "lic": "BSD-3-Clause\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 23",
+   "sha": "3b5f5d4",
+   "date": "2026-12-08 12:03",
+   "score": 68,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 12,
+   "name": "frappe/charts",
+   "stars": 15117,
+   "lic": "MIT",
+   "sha": "be86503",
+   "date": "2026-11-23 17:22",
+   "score": 67,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 13,
+   "name": "microsoft/playwright",
+   "stars": 102689,
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 22",
+   "sha": "d4b2d94",
+   "date": "2026-12-17 09:43",
+   "score": 66,
+   "status": "实测通过"
+  },
+  {
+   "rank": 14,
+   "name": "simonw/git-history",
+   "stars": 228,
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 21",
+   "sha": "f6bf5e2",
+   "date": "2025-12-22 04:19",
+   "score": 64,
+   "status": "源码或文档可见"
+  },
+  {
+   "rank": 15,
+   "name": "dequelabs/axe-core",
+   "stars": 8031,
+   "lic": "MPL-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 42",
+   "sha": "2c38c3e",
+   "date": "2026-12-15 22:45",
+   "score": 63,
+   "status": "实测通过"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "ag-grid/ag-grid",
+   "reason": "许可证混合（社区版 MIT + 企业版商业许可，API 返回 NOASSERTION），本方向用不到企业功能，体积也大"
+  },
+  {
+   "name": "SheetJS",
+   "reason": "主仓库已迁出 GitHub，无法按「GitHub 最新 commit」口径核验，未纳入"
+  },
+  {
+   "name": "车型参数爬虫类仓库",
+   "reason": "多数针对禁止爬取或条款不明的汽车网站，违背本方向数据规则，未检索纳入"
+  }
+ ]
+}

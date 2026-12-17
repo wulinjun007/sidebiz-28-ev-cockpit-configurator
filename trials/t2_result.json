@@ -1,0 +1,401 @@
+{
+ "at": "2026-12-17T03:21:20.940Z",
+ "pass": 60,
+ "total": 60,
+ "quoted": 32,
+ "pending": 28,
+ "results": [
+  {
+   "car": "su7",
+   "key": "price",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "center",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "su7",
+   "key": "driver",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "su7",
+   "key": "rear",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "su7",
+   "key": "chip",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "su7",
+   "key": "os",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "voice",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "lidar",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "adas",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "speakers",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "range",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "accel",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "su7",
+   "key": "buttons",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "su7",
+   "key": "carplay",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "su7",
+   "key": "ota",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "l6",
+   "key": "price",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "center",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "driver",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "l6",
+   "key": "rear",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "chip",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "os",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "l6",
+   "key": "voice",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "l6",
+   "key": "lidar",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "adas",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "speakers",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "range",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "accel",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "l6",
+   "key": "buttons",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "l6",
+   "key": "carplay",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "l6",
+   "key": "ota",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "price",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "center",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "ex30",
+   "key": "driver",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "rear",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "chip",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "os",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "ex30",
+   "key": "voice",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "lidar",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "adas",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "speakers",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "range",
+   "pass": true,
+   "parts": 3,
+   "miss": []
+  },
+  {
+   "car": "ex30",
+   "key": "accel",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "ex30",
+   "key": "buttons",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "ex30",
+   "key": "carplay",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "ex30",
+   "key": "ota",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "price",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "p2",
+   "key": "center",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "driver",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "rear",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "p2",
+   "key": "chip",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "p2",
+   "key": "os",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "voice",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "lidar",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "p2",
+   "key": "adas",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "p2",
+   "key": "speakers",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "range",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "accel",
+   "pass": true,
+   "parts": 2,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "buttons",
+   "pass": true,
+   "type": "待核验"
+  },
+  {
+   "car": "p2",
+   "key": "carplay",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  },
+  {
+   "car": "p2",
+   "key": "ota",
+   "pass": true,
+   "parts": 1,
+   "miss": []
+  }
+ ]
+}

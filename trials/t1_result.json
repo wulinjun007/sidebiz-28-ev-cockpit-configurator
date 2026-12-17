@@ -1,0 +1,116 @@
+{
+ "at": "2026-12-17T03:21:20.900Z",
+ "pass": 13,
+ "total": 13,
+ "results": [
+  {
+   "name": "续航跨口径(CLTC/WLTP)时不打分",
+   "pass": true,
+   "got": "测试口径不同（CLTC / CLTC 纯电 / WLTP），不跨口径打分"
+  },
+  {
+   "name": "同为 WLTP 时续航可比：P2 659 > EX30 475",
+   "pass": true,
+   "got": {
+    "ex30": 0,
+    "p2": 10
+   }
+  },
+  {
+   "name": "加速越快分越高：EX30 3.6s=10",
+   "pass": true,
+   "got": {
+    "ex30": 10,
+    "p2": 0
+   }
+  },
+  {
+   "name": "价格两款都待核验 → 跳过",
+   "pass": true,
+   "got": "所选车型都待核验"
+  },
+  {
+   "name": "缺值不当 0 分：SU7 无加速数据",
+   "pass": true,
+   "got": {
+    "l6": 0,
+    "ex30": 10,
+    "p2": 6.7
+   }
+  },
+  {
+   "name": "中控屏 L6 29 寸最高=10、P2 11.2 最低=0",
+   "pass": true,
+   "got": {
+    "l6": 10,
+    "ex30": 0.6,
+    "p2": 0
+   }
+  },
+  {
+   "name": "加权：SU7 价格10、扬声器10、加速缺 → 分10 覆盖50%",
+   "pass": true,
+   "got": {
+    "score": 10,
+    "coverage": 50
+   }
+  },
+  {
+   "name": "购置税：229900/1.13*10%=20345，减半 10173 → 10173",
+   "pass": true,
+   "got": {
+    "options": 10000,
+    "car": 229900,
+    "taxBase": 203451,
+    "fullTax": 20345,
+    "reduction": 10173,
+    "tax": 10173,
+    "fees": 0,
+    "total": 240073
+   }
+  },
+  {
+   "name": "减税额封顶 1.5 万：40 万车 全额 35398 减 15000",
+   "pass": true,
+   "got": {
+    "options": 0,
+    "car": 400000,
+    "taxBase": 353982,
+    "fullTax": 35398,
+    "reduction": 15000,
+    "tax": 20398,
+    "fees": 0,
+    "total": 420398
+   }
+  },
+  {
+   "name": "优惠大于车价不出现负数",
+   "pass": true,
+   "got": {
+    "options": 0,
+    "car": 0,
+    "taxBase": 0,
+    "fullTax": 0,
+    "reduction": 0,
+    "tax": 0,
+    "fees": 0,
+    "total": 0
+   }
+  },
+  {
+   "name": "CSV 带 BOM、15 行参数+表头",
+   "pass": true,
+   "got": 16
+  },
+  {
+   "name": "CSV 中待核验原样输出，不填猜测值",
+   "pass": true,
+   "got": null
+  },
+  {
+   "name": "Markdown 表 4 车 + 15 行",
+   "pass": true,
+   "got": 18
+  }
+ ]
+}

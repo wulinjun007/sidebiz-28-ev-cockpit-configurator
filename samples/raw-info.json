@@ -1,0 +1,179 @@
+{
+ "queriedAt": "2026-12-17T02:37:27.587Z",
+ "tz": "Asia/Shanghai",
+ "via": "GitHub connector search+list_commits; license via curl api.github.com (flock)",
+ "repos": [
+  {
+   "name": "chartjs/Chart.js",
+   "stars": 67865,
+   "archived": false,
+   "desc": "Simple HTML5 Charts using the <canvas> tag",
+   "lang": "JavaScript",
+   "sha": "027cc91",
+   "date": "2026-12-06T18:04:11Z",
+   "msg": "chore: version bump to 4.6.3 to prepare for release (#12618)",
+   "lic": ""
+  },
+  {
+   "name": "apache/echarts",
+   "stars": 67966,
+   "archived": false,
+   "desc": "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
+   "lang": "TypeScript",
+   "sha": "51b1f21",
+   "date": "2026-12-15T19:12:25Z",
+   "msg": "Merge pull request #21930 from BRRK-1312/feat/i18n-eu",
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 51"
+  },
+  {
+   "name": "observablehq/plot",
+   "stars": 5463,
+   "archived": false,
+   "desc": "A concise API for exploratory data visualization implementing a layered grammar of graphics",
+   "lang": "HTML",
+   "sha": "fddb8ce",
+   "date": "2026-12-12T21:06:25Z",
+   "msg": "remove links to the community Slack (#2504)",
+   "lic": "API rate limit exceeded for 104.28.227.192. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Used, X-RateLimit-Resource, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, Deprecation, Sunset\r\nx-ratelimit-remaining: 0"
+  },
+  {
+   "name": "frappe/charts",
+   "stars": 15117,
+   "archived": false,
+   "desc": "Simple, responsive, modern SVG Charts with zero dependencies",
+   "lang": "JavaScript",
+   "sha": "be86503",
+   "date": "2026-11-23T09:22:05Z",
+   "msg": "docs: Revise SECURITY.md with reporting and advisory details",
+   "lic": ""
+  },
+  {
+   "name": "olifolkerd/tabulator",
+   "sha": "6a77caf",
+   "date": "2026-12-11T19:51:41Z",
+   "msg": "Merge pull request #5051 from kunaltaydetayde7552-ship-it/codex/5049-popup-escap",
+   "lic": "Moved Permanently\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 39"
+  },
+  {
+   "name": "mholt/PapaParse",
+   "stars": 13615,
+   "archived": false,
+   "desc": "Fast and powerful CSV (delimited text) parser that gracefully handles large files and malformed input",
+   "lang": "JavaScript",
+   "sha": "86676d1",
+   "date": "2026-12-14T10:41:07Z",
+   "msg": "Fix absolute cursor offsets after pausing streamed parsing (#1147)",
+   "lic": "API rate limit exceeded for 104.28.227.185. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Used, X-RateLimit-Resource, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, Deprecation, Sunset\r\nx-ratelimit-remaining: 0"
+  },
+  {
+   "name": "frictionlessdata/frictionless-py",
+   "stars": 864,
+   "archived": false,
+   "desc": "Data management framework for Python that provides functionality to describe, extract, validate, and transform tabular data",
+   "lang": "Python",
+   "sha": "a89290d",
+   "date": "2026-11-24T11:54:14Z",
+   "msg": "docs: clarify parallel validation scope (#1775)",
+   "lic": "MIT\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 32"
+  },
+  {
+   "name": "ajv-validator/ajv",
+   "stars": 14902,
+   "archived": false,
+   "desc": "The fastest JSON schema Validator. Supports JSON Schema draft-04/06/07/2019-09/2020-12 and JSON Type Definition (RFC8927)",
+   "lang": "TypeScript",
+   "sha": "f177fe3",
+   "date": "2026-04-24T13:46:21Z",
+   "msg": "ci: use separate token to push to ajv-dist (#2608)",
+   "lic": "MIT\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 23"
+  },
+  {
+   "name": "simonw/datasette",
+   "stars": 11823,
+   "archived": false,
+   "desc": "An open source multi-tool for exploring and publishing data",
+   "lang": "Python",
+   "sha": "1b5acfa",
+   "date": "2026-12-16T16:07:12Z",
+   "msg": "Align edit and delete buttons at the right edge of each primary key cell",
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 17"
+  },
+  {
+   "name": "dgtlmoon/changedetection.io",
+   "stars": 36474,
+   "archived": false,
+   "desc": "Best and simplest tool for website change detection, web page monitoring, and website change alerts. Perfect for tracking content changes, price drops, restock alerts, and website defacement monitoring— MCP included! all for free or enjoy our SaaS plan!",
+   "lang": "Python",
+   "sha": "6d7089f",
+   "date": "2026-12-16T18:09:14Z",
+   "msg": "Checks - Lowering the number of workers could lose checks that were running or j",
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 24"
+  },
+  {
+   "name": "simonw/shot-scraper",
+   "stars": 2641,
+   "archived": false,
+   "desc": "A CLI utility for taking screenshots of websites, recording video demos and scraping sites using JavaScript",
+   "lang": "Python",
+   "sha": "f14311d",
+   "date": "2026-12-07T21:52:14Z",
+   "msg": "Pin tests to ubuntu-24.04 runner",
+   "lic": "API rate limit exceeded for 104.28.227.192. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Used, X-RateLimit-Resource, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, Deprecation, Sunset\r\nx-ratelimit-remaining: 0"
+  },
+  {
+   "name": "vega/vega-lite",
+   "stars": 5587,
+   "archived": false,
+   "desc": "A concise grammar of interactive graphics, built on Vega.",
+   "lang": "TypeScript",
+   "sha": "3b5f5d4",
+   "date": "2026-12-08T04:03:15Z",
+   "msg": "feat(selections): Region/Lasso Selections - v6 (#9723)",
+   "lic": "BSD-3-Clause\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 23"
+  },
+  {
+   "name": "dequelabs/axe-core",
+   "stars": 8031,
+   "archived": false,
+   "desc": "Accessibility engine for automated Web UI testing",
+   "lang": "HTML",
+   "sha": "2c38c3e",
+   "date": "2026-12-15T14:45:27Z",
+   "msg": "fix(utils/preload): cancel in-flight stylesheet requests when preload fails (#56",
+   "lic": "MPL-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 42"
+  },
+  {
+   "name": "microsoft/playwright",
+   "stars": 102689,
+   "archived": false,
+   "desc": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+   "lang": "TypeScript",
+   "sha": "d4b2d94",
+   "date": "2026-12-17T01:43:57Z",
+   "msg": "fix(mcp): resolve dangling symlinks before checking file access (#44828)",
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 22"
+  },
+  {
+   "name": "ag-grid/ag-grid",
+   "stars": 15718,
+   "archived": false,
+   "desc": "The best JavaScript Data Table for building Enterprise Applications. Supports React / Angular / Vue / Plain JavaScript.",
+   "lang": "TypeScript",
+   "sha": "8ea5066",
+   "date": "2026-12-16T19:16:43Z",
+   "msg": "AG-19759 [Rich Select] - Fix label clipping and make checkmarks optional (#16575",
+   "lic": "NOASSERTION\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 55"
+  },
+  {
+   "name": "simonw/git-history",
+   "stars": 228,
+   "archived": false,
+   "desc": "Tools for analyzing Git history using SQLite",
+   "lang": "Python",
+   "sha": "f6bf5e2",
+   "date": "2025-12-21T20:19:29Z",
+   "msg": "Release 0.7",
+   "lic": "Apache-2.0\naccess-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nx-ratelimit-remaining: 21"
+  }
+ ]
+}
