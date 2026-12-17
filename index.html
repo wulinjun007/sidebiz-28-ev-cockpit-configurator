@@ -1,29 +1,563 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新能源选车 · 智能座舱横评：对比与选配计算器｜方向 28</title><meta name="description" content="只用官方公开参数、每格带出处的新能源车座舱横评表和落地价计算器。"><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head><body>
-<a class="skip" href="#tool">跳到横评工具</a>
-<header class="mast"><div class="mast-in"><p class="eyebrow">方向 28 · 车型型录 · 数据版本 2026-12-17</p><h1>新能源选车<br><em>座舱横评</em>与选配计算器</h1><p class="sub">4 款车、15 项参数，每一格都能点回官方原文。官网没写的，就留空写「待核验」。</p>
-<ul class="facts"><li><b>32</b>格已核验</li><li><b>28</b>格待核验</li><li><b>5</b>个官方出处</li></ul></div>
-<figure class="hero"><img id="img-hero" alt="AI 生成：奶白色型录纸、赛车绿布样和镀铬直尺放在展厅桌上" width="1280" height="720"><figcaption>AI 生成 · 示意图，不是任何品牌的实物</figcaption></figure></header>
-<nav class="toc" aria-label="页内目录"><a href="#tool">工具</a><a href="#brief">需求</a><a href="#tiers">四档</a><a href="#repos">仓库</a><a href="#first">七问</a><a href="#x100">放大</a><a href="#risks">风险</a><a href="#models">模型</a><a href="#rounds">去 AI 味</a><a href="#sources">出处</a><a href="#verify">验证</a></nav>
-<main><section id="tool" class="sec tool"><header class="sh"><span class="no">SPEC 00</span><h2>横评工具：选车、调权重、算落地价</h2><p class="lead">数据只来自官方公开页面。点格子右上角的编号，可以看到官方原文和采集日期。灰色斜纹格 = 官方页没写，留空待核验。</p></header>
-<div class="step"><h3><span class="sn">1</span>选车型（至少 2 款）</h3><div id="pick" class="picks"></div><p id="pickMsg" class="warn" role="status" aria-live="polite"></p></div>
-<div class="step"><div class="bar-h"><h3><span class="sn">2</span>参数并排</h3><label class="chk"><input type="checkbox" id="diffOnly"> 只看有差异的行</label><span id="specCount" class="nt"></span></div>
-<div class="tw spec-wrap" tabindex="0" role="region" aria-label="参数对比表，可横向滚动"><table id="spec" class="spec"></table></div></div>
-<div class="step grid2"><div><h3><span class="sn">3</span>按你在意的程度调权重</h3><p class="nt">0 = 不看，5 = 最在意。默认权重只是建议值。</p><div id="weights" class="weights"></div></div>
-<div><h3>加权排名</h3><ol id="scores" class="scores"></ol><p id="skipNote" class="nt"></p><div id="radar" class="radar"></div></div></div>
-<div class="step grid2 quote"><div><h3><span class="sn">4</span>选配与落地价</h3>
-<label for="qCar">车型</label><select id="qCar"></select><p id="qHint" class="nt"></p>
-<label for="qBase">车价（元，以官方为准）</label><input id="qBase" type="number" min="0" step="100" inputmode="numeric">
-<p class="lbl">选装（名称和价格按官方配置器填写）</p><div id="qOpts"></div><button type="button" id="qAdd" class="ghost">＋ 加一项选装</button>
-<div class="row3"><div><label for="q-discount">优惠（元）</label><input id="q-discount" type="number" min="0" step="100" inputmode="numeric"></div><div><label for="q-insurance">保险（元）</label><input id="q-insurance" type="number" min="0" step="100" inputmode="numeric"></div><div><label for="q-plate">上牌（元）</label><input id="q-plate" type="number" min="0" step="10" inputmode="numeric"></div></div>
-<div class="row3"><div><label for="q-other">其他（元）</label><input id="q-other" type="number" min="0" step="10" inputmode="numeric"></div><div><label for="qRate">购置税率 %（建议值）</label><input id="qRate" type="number" min="0" max="20" step="0.5"></div><div class="chkbox"><label class="chk"><input type="checkbox" id="qHalf"> 新能源减半（封顶 1.5 万）</label></div></div>
-<p class="nt">减半政策：购置日期在 2026-01-01 至 2027-12-31 的新能源汽车减半征收，每辆乘用车减税额不超过 1.5 万元 <a class="src" href="#src-tax">[5]</a>。计税价按 ÷1.13 换算是推断。</p></div>
-<div><h3>落地价明细</h3><div class="tw" tabindex="0" role="region" aria-label="落地价明细表"><table class="bill"><tbody id="qOut"></tbody></table></div><p id="qWarn" class="warn" role="status" aria-live="polite"></p>
-<figure class="side-img"><img id="img-swatch" alt="AI 生成：赛车绿、象牙白、石墨灰的漆面色卡和内饰面料样板" width="900" height="675" loading="lazy"><figcaption>AI 生成 · 选配面料示意</figcaption></figure></div></div>
-<div class="step exp"><h3><span class="sn">5</span>导出给家人看</h3><div class="btns"><button type="button" id="expCsv">导出 CSV</button><button type="button" id="expMd">导出 Markdown</button><button type="button" id="expJson">导出 JSON（含权重和报价）</button><button type="button" id="reset" class="ghost">清空本地记录</button></div><p id="expMsg" class="nt" role="status" aria-live="polite"></p>
-<p class="nt">所有输入只保存在你的浏览器里，不上传。导出的表格保留「待核验」原样，不填猜测值。</p></div>
-<figure class="band"><img id="img-cockpit" alt="AI 生成：深绿色皮革仪表台下方的一排镀铬物理拨杆，上方是只有灰色色块的屏幕" width="900" height="675" loading="lazy"><figcaption>AI 生成 · 无品牌座舱示意。「空调物理按键」这一项目前只有 1 款车的官网写明</figcaption></figure>
-</section><section id="brief" class="sec"><header class="sh"><span class="no">SPEC 01</span><h2>需求重写：先算清谁会买、卖什么、不卖什么</h2><p class=lead>结论：值得用 7 天验证；只卖整理与计算，不卖数据担保和购车建议。</p></header><h3>和已有方向怎么分工</h3><div class="tw" tabindex="0" role="region" aria-label="表 1：方向、管什么、28 怎么配合（可横向滚动）"><table class=""><thead><tr><th scope="col">方向</th><th scope="col">管什么</th><th scope="col">28 怎么配合</th></tr></thead><tbody><tr><td>05 汽车 HMI 知识库</td><td>座舱 HMI 知识结构和分心约束</td><td>28 的对比维度（屏幕、物理按键、语音）沿用 05 的术语；不重复讲知识，只放可核验参数</td></tr><tr><td>16 座舱拆解周刊</td><td>每周一款车：公开资料里的交互流程和问题</td><td>16 讲「怎么用」，28 讲「有什么、多少钱」；同一来源（Volvo EX30、Polestar 2 官方页）两边互链，参数以 28 的数据文件为准</td></tr><tr><td>18 多模态语音用例集</td><td>语音与屏幕交互的异常用例</td><td>28 只记录「官方写了哪种语音助手」，不评价好不好用；好不好用交给 18 的用例和你的实车体验</td></tr><tr><td>20 JD 摘录板</td><td>招聘 JD 拆解</td><td>无直接关系；28 的数据文件可作为面试里「我会做竞品参数横评」的作品样例</td></tr></tbody></table></div><h3>专家 4 问</h3><ol class='qa'><li><b>谁在什么时刻会掏钱？</b><p>到店试驾前一周、拿到两三家报价准备谈价时。这时消费者手上有 3–5 款车，最想要的是一张口径一致的表和一个能算落地价的计算器（推断）。</p></li><li><b>数据错了谁负责？</b><p>卖的是「整理和计算」，不是数据担保。每一格都带官方出处和采集日期，没写明的留空标「待核验」；页面和商品描述都写明价格以官方为准、不构成购车建议。</p></li><li><b>参数一更新，产品就过期，怎么办？</b><p>把更新做成产品本身：数据文件带版本号，每个官方页存快照；付费档位写清「多长时间、更新哪几款」。后续可以用 changedetection.io 这类工具盯官方页变化（源码或文档可见，未部署）。</p></li><li><b>和懂车帝、汽车之家的免费参数库比，凭什么收费？</b><p>免费库数据多，但不逐格给出处，也不按你自己的权重打分。28 的差异是：少量车型、每格可追溯、权重可调、算落地价、能导出给家人看（推断，需要 7 天验证）。</p></li></ol><h3>重写后的需求</h3><blockquote>为准备在 1–3 个月内买新能源车的普通消费者，做一个「只用官方公开参数、每格带出处」的智能座舱横评表 + 选配落地价计算器：先做 3–5 款样板车，验证是否有人愿意为「口径一致的对比 + 算清落地价」付 19.9–69 元（建议值）。不做购车推荐，不做价格担保，不抓取禁止爬取的网站。</blockquote><h3>① 买家和付费触发点</h3><div class="tw" tabindex="0" role="region" aria-label="表 2：买家、最困惑的点、付费触发时刻（推断）（可横向滚动）"><table class=""><thead><tr><th scope="col">买家</th><th scope="col">最困惑的点</th><th scope="col">付费触发时刻（推断）</th><th scope="col">对应产品</th></tr></thead><tbody><tr><td>首次购车家庭</td><td>预算定了，但看不懂芯片、激光雷达、屏幕这些词；最怕落地价和报价对不上</td><td>拿到第一份报价单时</td><td>对比表 + 落地价计算器</td></tr><tr><td>新能源换购者</td><td>开过油车，关心续航口径（CLTC 和 WLTP 不能直接比）、增程和纯电的区别</td><td>旧车评估完、准备下订前</td><td>对比表 + 续航口径说明</td></tr><tr><td>座舱科技爱好者</td><td>在意座舱芯片、语音、车机系统、物理按键；愿意自己调权重</td><td>新车发布、配置表公开当周</td><td>可调权重横评 + 更新版</td></tr></tbody></table></div><h3>② MVP 和不做清单</h3><div class="tw" tabindex="0" role="region" aria-label="表 3：模块、内容（可横向滚动）"><table class=""><thead><tr><th scope="col">模块</th><th scope="col">内容</th></tr></thead><tbody><tr><td>对比维度</td><td>起售价、中控/主屏、仪表屏、后排屏、座舱芯片、车机系统、语音助手、激光雷达、辅助驾驶芯片/算力、扬声器、续航（标口径）、0–100、空调物理按键、CarPlay、OTA，共 15 项</td></tr><tr><td>可视化</td><td>并排参数表（可只看差异）、权重滑杆、加权排名 + 数据覆盖率、雷达图（缺值断开，不当 0 分）</td></tr><tr><td>选配与落地价</td><td>车价 + 选装 − 优惠 → 购置税（计税价 ÷1.13，推断；新能源减半、封顶 1.5 万，依据 2023 年第 10 号公告）→ 加保险、上牌、其他（用户填）</td></tr><tr><td>数据标注</td><td>每格：值、官方原文、出处链接、采集日期；拿不到写「待核验」；JSON Schema 校验（ajv）挡住无出处的值</td></tr><tr><td>更新机制</td><td>数据文件带版本号；官方页存快照；更新时先跑原文比对脚本 t2，再发布</td></tr><tr><td>交付</td><td>静态网页（离线可开）+ CSV / Markdown / JSON 导出</td></tr></tbody></table></div><p class='k'>不做：</p><ul class='dash'><li>不做「推荐买哪台」的结论</li><li>不做经销商报价、优惠、金融贴息的承诺（只留输入框）</li><li>不抓取 robots 或条款禁止的网站，不打开小红书</li><li>不收厂商推广费，不做带货链接</li><li>不用品牌 logo 和官方图片，只写车型名做指称</li><li>不收集用户手机号和购车信息，数据只存在浏览器本地</li></ul><h3>③ 定价阶梯（全部为建议值）</h3><div class="tw" tabindex="0" role="region" aria-label="表 4：档位、价格、交付（可横向滚动）"><table class=""><thead><tr><th scope="col">档位</th><th scope="col">价格</th><th scope="col">交付</th><th scope="col">对照</th></tr></thead><tbody><tr><td>A 对比表</td><td>19.9 元（建议值）</td><td>3–5 款车的 PDF/图片对比表 + 出处清单</td><td>低于 39.9 元装修样本，适合冲动购买（推断）</td></tr><tr><td>B 对比表 + 计算器</td><td>39.9 元（建议值）</td><td>A + 可调权重网页 + 落地价计算器 + 导出</td><td>与「昕昕子的家」39.9 元预算表同价位，对照的是邻近品类，不是选车实证</td></tr><tr><td>C 含更新版</td><td>69 元（建议值）</td><td>B + 90 天内官方参数更新 2 次（建议值）+ 新增 2 款车</td><td>低于 79 元装修索引样本；更新承诺必须写清次数和期限</td></tr></tbody></table></div><p class='k'>自动发货与售后边界：</p><ul class='dash'><li>自动发货：网页链接 + 下载包；数字商品不退款的规则要在上架前写明</li><li>数据更新承诺只覆盖已列车型和写明的次数</li><li>参数与官方不一致：以官方为准，收到反馈后 7 天内（建议值）更正并更新版本号</li><li>不回答「该买哪台」，只解释表里的参数和计算</li></ul><h3>④ 7 天验证计划</h3><div class="tw" tabindex="0" role="region" aria-label="表 5：天、动作（可横向滚动）"><table class=""><thead><tr><th scope="col">天</th><th scope="col">动作</th></tr></thead><tbody><tr><td>D1</td><td>选定 4 款样板车（已完成：SU7、L6、EX30、Polestar 2），补齐国内官网能核验的空格</td></tr><tr><td>D2</td><td>写 3 条笔记草稿（标题见下），截图用本页工具，不用厂商图片</td></tr><tr><td>D3</td><td>你本人发第 1 条；我不代发</td></tr><tr><td>D4</td><td>整理评论区问题，补到 FAQ；发第 2 条</td></tr><tr><td>D5</td><td>做 39.9 元档的商品描述草稿（不上架，等你确认）</td></tr><tr><td>D6</td><td>发第 3 条；记录收藏、评论、私信咨询数</td></tr><tr><td>D7</td><td>对照成功线 / 止损线做决定</td></tr></tbody></table></div><p class='ok'>成功线（建议值）：3 条笔记合计收藏 ≥ 150，或主动问「表在哪里 / 多少钱」的私信 ≥ 5 条</p><p class='stop'>止损线（建议值）：7 天合计收藏 &lt; 30 且 0 条购买咨询 → 停止售卖，把工具保留为作品集样例</p><h3>⑤ 标题、样例结构、风险</h3><div class='cols3'><div><p class='k'>3 条标题草稿</p><ol><li>4 款新能源车座舱参数一张表，每格都标了官方出处</li><li>落地价怎么算？新能源购置税减半封顶 1.5 万，我做了个计算器</li><li>CLTC 和 WLTP 续航不能直接比：选车横评表踩过的 5 个坑</li></ol></div><div><p class='k'>样例结构</p><ol><li>封面：4 列参数表局部，绿色表头 + 奶白底</li><li>第 2 页：「待核验」格子特写，说明为什么留空</li><li>第 3 页：权重滑杆调完后的排名变化</li><li>第 4 页：落地价计算器明细（税、减半、封顶）</li><li>第 5 页：出处清单和采集日期</li></ol></div><div><p class='k'>风险避坑</p><ul class='dash'><li>参数只引用官方公开信息并注明采集日期</li><li>不做购车建议承诺；页面、商品描述都写「不构成购车建议」</li><li>不接受厂商利益；如有合作必须显式标注</li><li>车企商标只做车型指称，不用 logo、官方图片和「官方合作」字样</li><li>国际站参数（EX30、Polestar 2）不代表中国大陆配置，表里已标</li></ul></div></div></section><section id="tiers" class="sec"><header class="sh"><span class="no">SPEC 02</span><h2>年薪四档的 AI 思维（全部为推断）</h2></header><div class="tw" tabindex="0" role="region" aria-label="表 6：档位、核心问题、评估闭环（可横向滚动）"><table class="wide"><thead><tr><th scope="col">档位</th><th scope="col">核心问题</th><th scope="col">评估闭环</th><th scope="col">对抗检查</th><th scope="col">目标函数</th></tr></thead><tbody><tr><td>30–80w</td><td>把一件事做对</td><td>表格每格都有出处；跑 t1–t3 自动检查</td><td>自己挑 3 个格子回到官网对一遍；故意改错一个值，看校验能不能拦住</td><td>错误格数 = 0；待核验格占比下降</td></tr><tr><td>100–300w</td><td>把一类问题做成系统</td><td>数据文件 + Schema + 原文比对脚本 + 版本号，一次搭好，后面加车只填数据</td><td>让不懂车的人按说明加一款车，记录卡在哪一步；对比免费参数库找出口径冲突</td><td>新增一款车的时间（目标 &lt; 30 分钟，建议值）；口径冲突全部有标注</td></tr><tr><td>500w–千万</td><td>把信任变成资产</td><td>「每格可追溯」作为品牌承诺，形成长期更新的数据产品和面试作品</td><td>请两位懂车的人挑错并公开更正记录；检查有没有任何格子会让人误以为是推荐</td><td>复购 / 续订率；更正响应时间；0 起投诉</td></tr><tr><td>上亿</td><td>把规则变成行业接口</td><td>可核验参数格式（值 + 原文 + 出处 + 日期）成为车企、媒体、消费者共用的交换格式</td><td>假设车企不配合、平台限流、数据被抄，商业模式是否还成立</td><td>被引用的次数；数据格式被第三方采用的数量</td></tr></tbody></table></div></section><section id="repos" class="sec"><header class="sh"><span class="no">SPEC 03</span><h2>开源仓库：15 个核验，Top 3 实测</h2></header><p>15 个仓库，全部用 GitHub 接口核验过最新 commit（时间已换成上海时间）和许可证；★ 为核验当时的数字。评分：业务适配 40 / 本地远程协同 30 / 运行追踪恢复 20 / 维护许可 10。</p><div class="tw" tabindex="0" role="region" aria-label="表 7：#、仓库、commit（可横向滚动）"><table class="wide repo"><thead><tr><th scope="col">#</th><th scope="col">仓库</th><th scope="col">commit</th><th scope="col">日期（上海）</th><th scope="col">★</th><th scope="col">许可</th><th scope="col">分项</th><th scope="col">总分</th><th scope="col">状态</th><th scope="col">可移植机制</th></tr></thead><tbody><tr><td>1</td><td>ajv-validator/ajv</td><td>f177fe3</td><td>2026-04-24 21:46</td><td>14,902</td><td>MIT</td><td>34/27/16/8</td><td>85</td><td>实测通过</td><td>JSON Schema 校验：有值必须带出处和日期，否则拒收</td></tr><tr><td>2</td><td>chartjs/Chart.js</td><td>027cc91</td><td>2026-12-07 02:04</td><td>67,865</td><td>MIT</td><td>33/27/13/10</td><td>83</td><td>实测通过</td><td>雷达图：spanGaps:false 让缺值断开而不是画成 0</td></tr><tr><td>3</td><td>mholt/PapaParse</td><td>86676d1</td><td>2026-12-14 18:41</td><td>13,615</td><td>MIT</td><td>32/28/14/9</td><td>83</td><td>实测通过</td><td>CSV 解析：导出的中文、逗号、引号能原样读回</td></tr><tr><td>4</td><td>dgtlmoon/changedetection.io</td><td>6d7089f</td><td>2026-12-17 02:09</td><td>36,474</td><td>Apache-2.0</td><td>34/20/17/9</td><td>80</td><td>源码或文档可见</td><td>监控网页变化并提醒：盯官方配置页，参数变了再更新</td></tr><tr><td>5</td><td>frictionlessdata/frictionless-py</td><td>a89290d</td><td>2026-11-24 19:54</td><td>864</td><td>MIT</td><td>30/24/15/9</td><td>78</td><td>源码或文档可见</td><td>数据包 + 表结构描述，适合把数据文件做成可交付的数据包</td></tr><tr><td>6</td><td>apache/echarts</td><td>51b1f21</td><td>2026-12-16 03:12</td><td>67,966</td><td>Apache-2.0</td><td>30/25/12/10</td><td>77</td><td>源码或文档可见</td><td>大数据量图表和雷达图，车型多时可替换</td></tr><tr><td>7</td><td>observablehq/plot</td><td>fddb8ce</td><td>2026-12-13 05:06</td><td>5,463</td><td>ISC</td><td>27/25/12/10</td><td>74</td><td>源码或文档可见</td><td>用少量代码做探索性图表，适合内部分析</td></tr><tr><td>8</td><td>tabulator-tables/tabulator</td><td>6a77caf</td><td>2026-12-12 03:51</td><td>7,842</td><td>MIT</td><td>28/26/11/9</td><td>74</td><td>源码或文档可见</td><td>可排序、冻结列的表格，车型超过 10 款时用</td></tr><tr><td>9</td><td>simonw/datasette</td><td>1b5acfa</td><td>2026-12-17 00:07</td><td>11,823</td><td>Apache-2.0</td><td>26/20/14/10</td><td>70</td><td>源码或文档可见</td><td>把数据发布成可查询网页 + API，适合数据量 ×100 时</td></tr><tr><td>10</td><td>simonw/shot-scraper</td><td>f14311d</td><td>2026-12-08 05:52</td><td>2,641</td><td>Apache-2.0</td><td>24/20/15/9</td><td>68</td><td>源码或文档可见</td><td>命令行给官方页截图存档，作为出处证据</td></tr><tr><td>11</td><td>vega/vega-lite</td><td>3b5f5d4</td><td>2026-12-08 12:03</td><td>5,587</td><td>BSD-3-Clause</td><td>25/23/11/9</td><td>68</td><td>源码或文档可见</td><td>声明式图表语法，图表配置可以随数据一起存</td></tr><tr><td>12</td><td>frappe/charts</td><td>be86503</td><td>2026-11-23 17:22</td><td>15,117</td><td>MIT</td><td>26/24/10/7</td><td>67</td><td>源码或文档可见</td><td>零依赖轻量图表</td></tr><tr><td>13</td><td>microsoft/playwright</td><td>d4b2d94</td><td>2026-12-17 09:43</td><td>102,689</td><td>Apache-2.0</td><td>18/22/16/10</td><td>66</td><td>实测通过</td><td>浏览器自动测试：本页 t4 用它跑交互和 390px 检查</td></tr><tr><td>14</td><td>simonw/git-history</td><td>f6bf5e2</td><td>2025-12-22 04:19</td><td>228</td><td>Apache-2.0</td><td>22/20/16/6</td><td>64</td><td>源码或文档可见</td><td>把数据文件的 git 历史变成可查询的变化记录</td></tr><tr><td>15</td><td>dequelabs/axe-core</td><td>2c38c3e</td><td>2026-12-15 22:45</td><td>8,031</td><td>MPL-2.0</td><td>18/22/14/9</td><td>63</td><td>实测通过</td><td>可访问性检查</td></tr></tbody></table></div><h3>每个仓库一张评分卡</h3><div class='cards'><figure><img src="diagrams/repo-01.svg" alt="ajv-validator/ajv 评分卡：总分 85，实测通过" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-02.svg" alt="chartjs/Chart.js 评分卡：总分 83，实测通过" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-03.svg" alt="mholt/PapaParse 评分卡：总分 83，实测通过" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-04.svg" alt="dgtlmoon/changedetection.io 评分卡：总分 80，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-05.svg" alt="frictionlessdata/frictionless-py 评分卡：总分 78，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-06.svg" alt="apache/echarts 评分卡：总分 77，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-07.svg" alt="observablehq/plot 评分卡：总分 74，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-08.svg" alt="tabulator-tables/tabulator 评分卡：总分 74，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-09.svg" alt="simonw/datasette 评分卡：总分 70，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-10.svg" alt="simonw/shot-scraper 评分卡：总分 68，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-11.svg" alt="vega/vega-lite 评分卡：总分 68，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-12.svg" alt="frappe/charts 评分卡：总分 67，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-13.svg" alt="microsoft/playwright 评分卡：总分 66，实测通过" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-14.svg" alt="simonw/git-history 评分卡：总分 64，源码或文档可见" loading="lazy" width="640" height="300"></figure><figure><img src="diagrams/repo-15.svg" alt="dequelabs/axe-core 评分卡：总分 63，实测通过" loading="lazy" width="640" height="300"></figure></div><h3>数据更新的三分支：正常 / 超时 / 人工退回</h3><figure class='wide-fig'><img src='diagrams/three-branch.svg' alt='数据更新流程：官方页变化后取快照比对，正常则发布，超时保留旧版并重试，原文对不上则退回待核验' width='900' height='380'></figure><h3>Top 3 本机实测</h3><div class="tw" tabindex="0" role="region" aria-label="表 8：仓库、版本、通过（可横向滚动）"><table class=""><thead><tr><th scope="col">仓库</th><th scope="col">版本</th><th scope="col">通过</th><th scope="col">测到了什么</th></tr></thead><tbody><tr><td>ajv-validator/ajv</td><td>ajv@8.20.0</td><td>4/4</td><td>编造值、猜测写法、错误日期都被拒收</td></tr><tr><td>mholt/PapaParse</td><td>papaparse@5.7.2</td><td>6/6</td><td>导出 CSV 被标准解析器原样读回</td></tr><tr><td>chartjs/Chart.js</td><td>chart.js@4.6.3</td><td>4/4</td><td>真实数据雷达图渲染；缺值保留为 null，跨口径续航被排除</td></tr></tbody></table></div><p class='k'>可复制命令</p><pre><code>cd trials &amp;&amp; npm i &amp;&amp; node t1_core.mjs &amp;&amp; node t2_quotes.mjs &amp;&amp; node t3a_ajv.mjs &amp;&amp; node t3b_papaparse.mjs &amp;&amp; node t3c_chartjs.mjs</code></pre><p class='k'>changedetection.io（未部署，标「源码或文档可见」）可复制命令</p><pre><code>docker run -d --restart always -p 127.0.0.1:5000:5000 -v datastore-volume:/datastore --name changedetection.io dgtlmoon/changedetection.io
-# 然后在 http://127.0.0.1:5000 添加官方配置页 URL，检查频率建议 ≥ 24 小时（建议值），遵守 robots</code></pre><blockquote>最值得移植的机制：ajv 的「Schema 先行」：把「有值就要有出处和日期、没出处就必须写待核验」写成机器可检查的规则，任何人加车、改数据都要先过校验。第二是 changedetection.io 的「盯变化再更新」，用来兑现付费档 C 的更新承诺（尚未部署）。</blockquote><h3>排除的仓库</h3><div class="tw" tabindex="0" role="region" aria-label="表 9：名称、原因（可横向滚动）"><table class=""><thead><tr><th scope="col">名称</th><th scope="col">原因</th></tr></thead><tbody><tr><td>ag-grid/ag-grid</td><td>许可证混合（社区版 MIT + 企业版商业许可，API 返回 NOASSERTION），本方向用不到企业功能，体积也大</td></tr><tr><td>SheetJS</td><td>主仓库已迁出 GitHub，无法按「GitHub 最新 commit」口径核验，未纳入</td></tr><tr><td>车型参数爬虫类仓库</td><td>多数针对禁止爬取或条款不明的汽车网站，违背本方向数据规则，未检索纳入</td></tr></tbody></table></div></section><section id="first" class="sec"><header class="sh"><span class="no">SPEC 04</span><h2>第一性原理 7 问</h2></header><ol class='qa'><li><b>消费者真正要的是什么？</b><p>两件事：这几台车差在哪，落地要花多少钱。参数再多，回答不了这两个问题也没用。</p></li><li><b>最小可信单位是什么？</b><p>一格数据 = 值 + 官方原文 + 链接 + 日期。少了任何一项，这格就不该显示数值。</p></li><li><b>为什么不能把缺值当 0？</b><p>当 0 会让信息少的车吃亏，排名就成了「谁官网写得多」，不是「谁配置好」。所以缺值不计分，另显示覆盖率。</p></li><li><b>哪些比较本身是错的？</b><p>CLTC 和 WLTP 续航、增程纯电续航和纯电车续航、全景屏和单块中控屏。工具遇到不同口径直接不打分。</p></li><li><b>成本结构是什么？</b><p>钱主要花在核验上，开发只是一次性的。每款车首次核验约 1 小时（推断），之后只看变化。</p></li><li><b>什么会让它失效？</b><p>官方页改版、价格变动、车型停售。所以需要快照和版本号，而且价格永远写「以官方为准」。</p></li><li><b>这对你的 HMI 主线有什么用？</b><p>竞品横评是 HMI 设计师的日常工作。这套「出处 + 口径 + 权重」的方法可以直接写进作品集。</p></li></ol><blockquote>结论：值得做 7 天验证，但只卖「整理与计算」，不卖「数据担保」和「购车建议」。行动：① 你确认 4 款样板车和价格档位；② 补国内官网能核验的空格（SU7 屏幕尺寸、芯片等），仍拿不到的继续留空；③ 按 7 天计划写 3 条笔记草稿，由你本人发布。</blockquote></section><section id="x100" class="sec"><header class="sh"><span class="no">SPEC 06</span><h2>100 倍放大分析（只分析，不改代码）</h2></header><div class="tw" tabindex="0" role="region" aria-label="表 10：放大什么、规模、先坏掉的地方（可横向滚动）"><table class="wide"><thead><tr><th scope="col">放大什么</th><th scope="col">规模</th><th scope="col">先坏掉的地方</th><th scope="col">要改的结构</th></tr></thead><tbody><tr><td>数据量 ×100</td><td>4 款 → 400 款车型</td><td>手工摘录不可持续；需要每个官方页的抓取许可判断、快照存档和差异提醒（changedetection.io 思路），且必须保留「一格一出处」</td><td>数据层要从 JSON 换成可查询的库（datasette 思路），前端分页</td></tr><tr><td>用户量 ×100</td><td>几十人 → 几千人</td><td>静态页本身扛得住；风险在售后：参数更正请求会成倍增加</td><td>要有公开更正记录页和反馈表单模板</td></tr><tr><td>更新频率 ×100</td><td>季度 → 每周</td><td>价格和选装变化最快；需要只盯价格字段的轻量检查</td><td>版本号改成按日期，导出文件带版本</td></tr><tr><td>场景 ×100</td><td>选车 → 座舱 HMI 竞品库</td><td>同一格式可以放交互指标（16 的拆解结论、18 的语音用例）</td><td>字段要分「官方参数」和「体验评测」两类，后者不能冒充官方</td></tr><tr><td>风险 ×100</td><td>被当成购车依据</td><td>一旦有人照表买车后发现配置不符，投诉成本高</td><td>免责声明前置、地区版本标注、价格永不预填未核验值</td></tr></tbody></table></div></section><section id="risks" class="sec"><header class="sh"><span class="no">SPEC 07</span><h2>20 项风险，对照 HMI 求职主线</h2></header><div class="tw" tabindex="0" role="region" aria-label="表 11：#、风险、等级（可横向滚动）"><table class="wide"><thead><tr><th scope="col">#</th><th scope="col">风险</th><th scope="col">等级</th><th scope="col">应对</th><th scope="col">和 HMI 主线的关系</th></tr></thead><tbody><tr><td>1</td><td>参数过期</td><td>高</td><td>每格带采集日期；版本号；更新前跑 t2</td><td>HMI 面试里展示「数据治理」意识，是加分项</td></tr><tr><td>2</td><td>国际站与国内配置不同</td><td>高</td><td>EX30、Polestar 2 已标「国际站」</td><td>提醒自己：竞品分析要分市场</td></tr><tr><td>3</td><td>续航口径混比</td><td>高</td><td>不同口径不打分</td><td>体现对指标口径的敏感度</td></tr><tr><td>4</td><td>价格被当成报价</td><td>高</td><td>写「以官方为准」，国际站价格留空</td><td>无</td></tr><tr><td>5</td><td>被理解为购车推荐</td><td>中</td><td>不给推荐结论；免责声明</td><td>作品集里写成「横评方法」，不写「推荐」</td></tr><tr><td>6</td><td>商标使用不当</td><td>中</td><td>只做车型名指称，不用 logo 和官方图</td><td>作品集公开时同样适用</td></tr><tr><td>7</td><td>抓取违反网站规则</td><td>中</td><td>先查 robots；同站 3 秒 1 次；只取单页</td><td>体现合规意识</td></tr><tr><td>8</td><td>厂商利益影响</td><td>中</td><td>不接推广；如有合作显式标注</td><td>求职时避免和目标雇主产生利益冲突</td></tr><tr><td>9</td><td>用户把缺值当成「没有这项配置」</td><td>中</td><td>待核验 ≠ 无；页面多处说明</td><td>体现对空状态设计的理解</td></tr><tr><td>10</td><td>权重被操纵出想要的结论</td><td>中</td><td>导出时带权重；默认权重写明是建议值</td><td>HMI 评审里讲清评分模型的局限</td></tr><tr><td>11</td><td>落地价计算偏差</td><td>中</td><td>公式公开；税率、换算标建议值和推断</td><td>无</td></tr><tr><td>12</td><td>数据被抄走</td><td>低</td><td>数据本身公开，卖的是整理和更新</td><td>公开数据反而方便作为作品集展示</td></tr><tr><td>13</td><td>小红书账号风控</td><td>中</td><td>不打开、不抓取；由你本人发布</td><td>保护个人账号，求职期更重要</td></tr><tr><td>14</td><td>售后纠纷</td><td>中</td><td>数字商品规则写在上架前；更正 7 天内（建议值）</td><td>无</td></tr><tr><td>15</td><td>时间挤占求职主线</td><td>高</td><td>样板 4 款车封顶；7 天后按止损线决定</td><td>直接冲突：每周投入上限 4 小时（建议值）</td></tr><tr><td>16</td><td>与 16 周刊重复</td><td>低</td><td>16 讲交互流程，28 讲参数和价格</td><td>两个方向可以合成一份作品集案例</td></tr><tr><td>17</td><td>车型停售或改款</td><td>中</td><td>车型名写清代际（新一代）</td><td>无</td></tr><tr><td>18</td><td>增程车与纯电车比较不公平</td><td>中</td><td>能源类型单列；续航标「纯电」</td><td>体现分组比较的意识</td></tr><tr><td>19</td><td>页面在手机上看不全</td><td>中</td><td>390px 宽度测试；表格横向滚动</td><td>HMI 同样重视小屏可读性</td></tr><tr><td>20</td><td>可访问性不足</td><td>低</td><td>axe 检查；滑杆有文字值</td><td>体现无障碍意识</td></tr></tbody></table></div></section><section id="models" class="sec"><header class="sh"><span class="no">SPEC 08</span><h2>20 个思维模型 + 3 个补充</h2></header><ol class='models'><li><b>第一性原理</b>把产品拆到「一格可信数据」</li><li><b>逆向思维</b>先列会让表失效的情况：过期、混口径、当推荐</li><li><b>能力圈</b>只做官方公开、你能看懂的座舱参数</li><li><b>机会成本</b>每周时间上限，避免挤占 HMI 求职</li><li><b>二阶效应</b>排名一旦被转发，就会被当成推荐 → 前置免责</li><li><b>证伪</b>故意编一个值，看 Schema 能不能拦住</li><li><b>幸存者偏差</b>官网写得多的车不该因此得分高 → 缺值不计分</li><li><b>锚定效应</b>起售价是锚，落地价才是真实成本</li><li><b>奥卡姆剃刀</b>15 个维度够用，不加满配参数库</li><li><b>帕累托</b>价格、屏幕、续航、辅助驾驶覆盖大部分决策（推断）</li><li><b>边际成本</b>多一款车的成本主要是核验时间</li><li><b>飞轮</b>更新 → 信任 → 续订 → 更多车型</li><li><b>护城河</b>参数谁都能抄，逐格出处和公开的更正记录抄不走</li><li><b>最小可行</b>4 款车先验证</li><li><b>安全边际</b>成功线和止损线都定得保守</li><li><b>地图不是疆域</b>参数表不是实车体验</li><li><b>激励</b>不收厂商钱，才能保持中立</li><li><b>复利</b>数据格式和方法 20 年都能用，车型会换</li><li><b>反脆弱</b>官方改版反而让「有快照的版本」更有价值</li><li><b>系统思维</b>数据、校验、展示、更新连成一圈，哪一环断了表就会过期</li></ol><p class='k'>补充模型</p><ul class='dash'><li><b>口径一致性</b>：所有比较先问「是不是同一把尺子」</li><li><b>空状态设计</b>：「待核验」本身是一种交互状态，要设计得清楚</li><li><b>可追溯性</b>：每个结论都能回到原文</li></ul></section><section id="rounds" class="sec"><header class="sh"><span class="no">SPEC 09</span><h2>5 轮去 AI 味</h2></header><ol class='rounds'><li><b>第 1 轮 · 交互：取消勾选后卡片还像选中</b><p>问题：写 t4 时发现，取消某款车后表格已经变了，但车型卡片的绿色顶边和选中样式还在，看起来像没取消成功。</p><p>改动：change 事件里同步切换每张卡片的选中样式，并在 t4a 加一条断言。</p><p class='nt'>检查：t4a：「取消的车型卡片去掉选中样式」通过</p></li><li><b>第 2 轮 · 文案：去掉对仗句和破折号</b><p>问题：_content.py 里 5 处「不是……而是……」式对仗、1 处破折号、1 处空泛的「闭环」，读起来像模板；页面工具里「以下维度本次不计分 —— 」也带破折号。</p><p>改动：改成直接陈述，例如「参数谁都能抄，逐格出处和公开的更正记录抄不走」；skipNote 改成「本次不计分的维度：」。</p><p class='nt'>检查：脚本统计：「不是……而是」对仗 0 处，破折号 0 处</p></li><li><b>第 3 轮 · 可访问性：铜色字对比度不足、表格容器键盘进不去</b><p>问题：axe 报 50 处 color-contrast（铜色 #a2742c 在奶白底上偏浅：页眉、SPEC 编号、出处编号、待核验标签）和 scrollable-region-focusable（可横向滚动的表格键盘无法聚焦）。</p><p>改动：铜色改为 #7a5418（SVG、雷达图同步）；所有表格容器加 tabindex=0、role=region 和说明文字。</p><p class='nt'>检查：axe 复测：这两类违规清零</p></li><li><b>第 4 轮 · 稳定性：测试卡死占住浏览器锁、区域标签重复、404</b><p>问题：t4 等待懒加载图片的 Promise 永不返回，占住共享浏览器锁约 24 分钟，挡住了其他方向的测试；修好后 axe 又报 landmark-unique（两张表的区域标签都叫「档位…」），控制台有 1 个 favicon 404；「只看差异」用例用 4 款车测，恰好没有相同行，断言写错。</p><p>改动：图片等待加 4 秒超时、脚本加 200 秒总超时并用 timeout 包裹；结束我自己卡住的进程；表格标签加序号；加空 favicon；「只看差异」改用 EX30 vs Polestar 2 测（两边都有 OTA）。</p><p class='nt'>检查：t4：29/29；控制台 0 错误</p></li><li><b>第 5 轮 · 扫读：价格难读、待核验格子太吵</b><p>问题：截图复查：起售价显示成「219900 元」，要数位数；28 个待核验格子大多重复写「官方页未写明」，整列都是同一句灰字，真正有用的说明（如「国际站无人民币价格」）被淹没。</p><p>改动：价格加千分位（219,900 元，CSV 同步）；默认说明不再逐格重复，改在工具开头说明一次「灰色斜纹格 = 官方页没写」；只保留有具体信息的说明。</p><p class='nt'>检查：t1 13/13、t3b 6/6、t4 复测通过；截图复查</p></li></ol><p>完整记录见 <a href='iterations/ROUND_LOG.md'>iterations/ROUND_LOG.md</a>。</p></section><section id="sources" class="sec"><header class="sh"><span class="no">SPEC 10</span><h2>数据出处</h2><p class=lead>参数只摘自下列官方公开页面，单次访问，同站间隔 ≥ 3 秒。价格以官方为准。</p></header><ol class='srcs'><li id="src-su7"><b>小米汽车官网 新一代 SU7 车型页</b><br><a href="https://www.xiaomiev.com/su7">https://www.xiaomiev.com/su7</a><br><span class="nt">采集 2026-12-17（上海时间）· robots.txt 返回 404（未声明禁止）；页面 meta noindex，仅单次访问不做抓取 · 快照 <a href="sources/snapshots/xiaomi-su7.md">sources/snapshots/xiaomi-su7.md</a></span></li><li id="src-l6"><b>理想汽车官网 新一代理想 L6 车型页</b><br><a href="https://www.lixiang.com/l6">https://www.lixiang.com/l6</a><br><span class="nt">采集 2026-12-17（上海时间）· robots.txt：User-agent:* 无 Disallow · 快照 <a href="sources/snapshots/lixiang_com_l6.md">sources/snapshots/lixiang_com_l6.md</a></span></li><li id="src-ex30"><b>Volvo Cars International EX30 Specifications（国际站）</b><br><a href="https://www.volvocars.com/intl/cars/ex30-electric/specifications/">https://www.volvocars.com/intl/cars/ex30-electric/specifications/</a><br><span class="nt">采集 2026-12-17（上海时间）· robots.txt 未禁止 /intl/cars/ · 快照 <a href="sources/snapshots/volvo-ex30-specs.md">sources/snapshots/volvo-ex30-specs.md</a></span></li><li id="src-p2"><b>Polestar 2 Tech Specs（global 站）</b><br><a href="https://www.polestar.com/global/polestar-2/specifications/">https://www.polestar.com/global/polestar-2/specifications/</a><br><span class="nt">采集 2026-12-17（上海时间）· robots.txt：Allow: / · 快照 <a href="sources/snapshots/polestar-2-specs.md">sources/snapshots/polestar-2-specs.md</a></span></li><li id="src-tax"><b>财政部 税务总局 工业和信息化部公告2023年第10号（中国政府网）</b><br><a href="https://www.gov.cn/zhengce/zhengceku/202306/content_6887734.htm">https://www.gov.cn/zhengce/zhengceku/202306/content_6887734.htm</a><br><span class="nt">采集 2026-12-17（上海时间）· 政府公开文件 · 快照 <a href="sources/snapshots/gov-nev-purchase-tax-2023-10.md">sources/snapshots/gov-nev-purchase-tax-2023-10.md</a></span></li></ol></section><section id="verify" class="sec"><header class="sh"><span class="no">SPEC 11</span><h2>验证</h2></header><div class="tw" tabindex="0" role="region" aria-label="表 12：检查、结果、结论（可横向滚动）"><table class=""><thead><tr><th scope="col">检查</th><th scope="col">结果</th><th scope="col">结论</th></tr></thead><tbody><tr><td>t1 核心计算单元测试</td><td>13/13</td><td>通过</td></tr><tr><td>t2 官方原文 ↔ 快照逐格比对</td><td>60/60</td><td>通过</td></tr><tr><td>t3a ajv 数据校验</td><td>4/4</td><td>通过</td></tr><tr><td>t3b PapaParse CSV 往返</td><td>6/6</td><td>通过</td></tr><tr><td>t3c Chart.js 雷达图</td><td>4/4</td><td>通过</td></tr><tr><td>t4a 横评表与出处</td><td>8/8</td><td>通过</td></tr><tr><td>t4b 权重与评分</td><td>3/3</td><td>通过</td></tr><tr><td>t4c 落地价计算</td><td>6/6</td><td>通过</td></tr><tr><td>t4d 导出与本地保存</td><td>4/4</td><td>通过</td></tr><tr><td>t4e 页面结构与图片</td><td>4/4</td><td>通过</td></tr><tr><td>t4f axe 可访问性</td><td>1/1</td><td>通过</td></tr><tr><td>t4g 390px 宽度</td><td>3/3</td><td>通过</td></tr></tbody></table></div><p class='nt'>t4 在 Chromium（playwright-core）里运行：2026-12-17 11:24 上海时间；axe-core 4.14.1；390px 宽度检查横向溢出。</p><p class='nt'>这里只验证工具和数据是否按规则工作。售卖价值没有任何真实销售数据，需要按 7 天计划验证。</p></section></main>
-<footer class="foot"><p>价格以官方为准 · 不构成购车建议 · 车型名称仅作指称，商标归各自所有者。工具代码 MIT。生成于 2026-12-17 11:24 上海时间。</p><p><a href="report.md">完整报告 report.md</a> · <a href="https://github.com/wulinjun007/sidebiz-28-ev-cockpit-configurator">GitHub 仓库</a></p></footer>
-<script src="assets/img-data.js"></script><script>for(const k in window.IMG){const el=document.getElementById("img-"+k);if(el)el.src=window.IMG[k];}</script>
-<script src="data/cars.js"></script><script src="lib/compare-core.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>座舱横评 · 一眼看懂座舱，算清落地价</title>
+<meta name="description" content="4 款新能源车、15 项座舱参数。只用官方公开资料，每一格都能点回原文；缺值留空标待核验，不估算，也不当 0 分。">
+<meta name="theme-color" content="#050506">
+<meta property="og:title" content="座舱横评 · 一眼看懂座舱，算清落地价">
+<meta property="og:description" content="4 款新能源车、15 项座舱参数，逐格可溯源。可调权重的横评工作台与落地价计算器。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050506'/%3E%3Crect x='14' y='15' width='36' height='25' rx='6' fill='none' stroke='%23f5f5f7' stroke-width='4'/%3E%3Cpath d='M22 50h20' stroke='%23f5f5f7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.8 7.7-7 9.5-4.2-1.8-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9M4 4v5h5"/></symbol>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" id="siteNav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="座舱横评 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">座舱横评</span>
+    </a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <div class="nav-links" id="navLinks">
+      <a href="#glance">速览</a>
+      <a href="#lab">工作台</a>
+      <a href="#insights">图谱</a>
+      <a href="#quote">落地价</a>
+      <a href="#world">坐标系</a>
+      <a href="#method">方法</a>
+    </div>
+    <a class="nav-cta" href="#lab">开始对比</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon"><use href="#i-chevron"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span>2026.12.17 数据版本 · 4 款车 · 15 项参数</p>
+      <h1 class="reveal" style="--d:60ms"><span>一眼看懂座舱。</span><span class="grad">算清落地价。</span></h1>
+      <p class="hero-sub reveal" style="--d:120ms">只用官方公开参数，每一格都能点回原文。官网没写的留空标「待核验」，不估算，也不当 0 分。</p>
+      <div class="hero-actions reveal" style="--d:180ms">
+        <a class="btn btn-primary" href="#lab">开始横评 <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#quote">算落地价</a>
+      </div>
+      <ul class="hero-meta reveal" style="--d:240ms" aria-label="数据原则">
+        <li><svg class="icon"><use href="#i-check"/></svg>逐格出处</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>缺值不当 0 分</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>本地计算</li>
+      </ul>
+    </div>
+
+    <div class="stage reveal" style="--d:100ms">
+      <div class="stage-head">
+        <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="stage-title">COCKPIT KEYNOTE</span>
+        <span class="stage-ver">EV · 28</span>
+      </div>
+      <div class="bento-hero" aria-label="四款车座舱重点数据">
+        <article class="tile tile-photo" style="--i:0">
+          <img src="assets/cockpit.jpg" width="900" height="675" alt="AI 生成示意图：汽车座舱内的横向屏幕与一排空调物理按键">
+          <div class="tile-photo-shade" aria-hidden="true"></div>
+          <div class="tile-photo-top"><span class="chip chip-glass">座舱一瞥</span></div>
+          <div class="tile-photo-bottom">
+            <p>屏幕之外，<br>按键也是座舱。</p>
+            <span class="fine">AI 生成示意图 · 非品牌实物</span>
+          </div>
+        </article>
+
+        <article class="tile tile-car car-su7" style="--i:1;--accent:#6ea8ff">
+          <div class="tile-top"><span class="tile-id">01 · 小米 SU7（新一代）</span><span class="tile-pill">纯电</span></div>
+          <div class="tile-figure"><strong>902</strong><span>km</span></div>
+          <p class="tile-label">CLTC 最长续航</p>
+          <p class="tile-foot">¥21.99 万起 · 25 扬声器</p>
+          <div class="tile-silhouette" data-silhouette="su7" aria-hidden="true"></div>
+        </article>
+
+        <article class="tile tile-car car-l6" style="--i:2;--accent:#ffb340">
+          <div class="tile-top"><span class="tile-id">02 · 理想 L6（新一代）</span><span class="tile-pill">增程</span></div>
+          <div class="tile-figure"><strong>29</strong><span>″</span></div>
+          <p class="tile-label">一体式全景屏</p>
+          <p class="tile-foot">¥24.98 万起 · 5.4 s 零百</p>
+          <div class="tile-silhouette" data-silhouette="l6" aria-hidden="true"></div>
+        </article>
+
+        <article class="tile tile-small tile-car car-ex30" style="--i:3;--accent:#4fe0c2">
+          <div class="tile-top"><span class="tile-id">03 · Volvo EX30</span></div>
+          <div class="tile-figure"><strong>3.6</strong><span>s</span></div>
+          <p class="tile-label">最快零百</p>
+          <p class="tile-foot">12.3″ 中控屏</p>
+          <div class="tile-silhouette" data-silhouette="ex30" aria-hidden="true"></div>
+        </article>
+
+        <article class="tile tile-small tile-car car-p2" style="--i:4;--accent:#c99bff">
+          <div class="tile-top"><span class="tile-id">04 · Polestar 2</span></div>
+          <div class="tile-figure"><strong>659</strong><span>km</span></div>
+          <p class="tile-label">WLTP 续航</p>
+          <p class="tile-foot">11.2″ 中控 + 12.3″ 仪表</p>
+          <div class="tile-silhouette" data-silhouette="p2" aria-hidden="true"></div>
+        </article>
+
+        <article class="tile tile-coverage" style="--i:5">
+          <div class="tile-top"><span class="tile-id">官方口径已核验</span><span class="tile-pill tile-pill-quiet">5 个出处</span></div>
+          <div class="tile-figure"><strong>32</strong><span>/ 60 格</span></div>
+          <div class="dot-bars" id="coverageDots" aria-hidden="true"></div>
+          <p class="tile-foot">28 格待核验 · 不估算、不补 0</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLANCE -->
+  <section class="section wrap" id="glance">
+    <header class="sec-head reveal">
+      <p class="eyebrow">01 · 30 秒看懂</p>
+      <h2>四台车，<span class="grad">四种座舱答案。</span></h2>
+      <p class="lead">先看每台车最确定的一项：价格、屏幕布局和核验覆盖。想深挖，直接带进工作台逐项对比。</p>
+    </header>
+    <div class="car-grid" id="carGrid"></div>
+  </section>
+
+  <!-- LAB -->
+  <section class="section wrap" id="lab">
+    <header class="sec-head reveal">
+      <p class="eyebrow">02 · 横评工作台</p>
+      <h2>按你的在意程度，<span class="grad">重新排一次。</span></h2>
+      <p class="lead">先选 2–4 款车，并排看 15 项官方参数；再拉动权重，看排名怎么变。每一格都能打开官方原文。</p>
+    </header>
+
+    <div class="lab-shell reveal">
+      <div class="lab-bar">
+        <span class="lab-tag"><span class="live-dot" aria-hidden="true"></span>WORKBENCH</span>
+        <span class="lab-meta">版本 2026-12-17 · 仅保存在本机</span>
+      </div>
+
+      <div class="lab-pick">
+        <div class="block-head">
+          <span class="step-num">01</span>
+          <h3>选车</h3>
+          <span class="hint">至少保留 2 款</span>
+        </div>
+        <div class="picks" id="pick"></div>
+        <p class="warn" id="pickMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="lab-table">
+        <div class="block-head block-head-wrap">
+          <div class="block-head-left">
+            <span class="step-num">02</span>
+            <h3>并排参数</h3>
+            <span class="hint" id="specCount"></span>
+          </div>
+          <div class="table-controls">
+            <div class="segmented" id="catFilter" role="group" aria-label="参数分类">
+              <button type="button" class="seg on" data-cat="all" aria-pressed="true">全部</button>
+              <button type="button" class="seg" data-cat="screens" aria-pressed="false">屏幕交互</button>
+              <button type="button" class="seg" data-cat="cockpit" aria-pressed="false">座舱智驾</button>
+              <button type="button" class="seg" data-cat="drive" aria-pressed="false">续航性能</button>
+              <button type="button" class="seg" data-cat="value" aria-pressed="false">价格音响</button>
+            </div>
+            <label class="switch-label" for="diffOnly">
+              <span>只看有差异</span>
+              <span class="switch"><input type="checkbox" id="diffOnly"><i aria-hidden="true"></i></span>
+            </label>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="车型参数对比表，可横向滚动">
+          <table class="spec" id="spec"></table>
+        </div>
+        <p class="table-note">点「原文」查看官方摘录、出处链接和采集日期；斜纹格表示官方页没写，不代表「没有这项配置」。</p>
+      </div>
+
+      <div class="lab-score">
+        <div class="weight-panel">
+          <div class="block-head">
+            <span class="step-num">03</span>
+            <h3>你的优先级</h3>
+            <span class="hint">0 = 不看 · 5 = 最在意</span>
+          </div>
+          <div class="weights" id="weights"></div>
+          <p class="table-note">缺数据的维度不计分，覆盖率单独显示；续航遇到 CLTC 与 WLTP 混选时直接跳过，不硬比。</p>
+        </div>
+        <div class="score-panel">
+          <div class="block-head">
+            <span class="step-num">04</span>
+            <h3>实时排序</h3>
+            <span class="hint">满分 10</span>
+          </div>
+          <ol class="scores" id="scores" aria-live="polite"></ol>
+          <p class="skip-note" id="skipNote"></p>
+        </div>
+        <div class="radar-panel">
+          <div class="block-head">
+            <span class="step-num">05</span>
+            <h3>能力雷达</h3>
+            <span class="hint">缺值断开</span>
+          </div>
+          <div class="radar" id="radar"></div>
+        </div>
+      </div>
+
+      <div class="lab-export">
+        <div class="export-copy">
+          <strong>带走这份对比</strong>
+          <span>导出会带上权重、计算明细与出处；不收集任何个人信息。</span>
+        </div>
+        <div class="export-btns">
+          <button type="button" class="btn btn-mini" id="expCsv"><svg class="icon"><use href="#i-download"/></svg>CSV</button>
+          <button type="button" class="btn btn-mini" id="expMd"><svg class="icon"><use href="#i-download"/></svg>Markdown</button>
+          <button type="button" class="btn btn-mini" id="expJson"><svg class="icon"><use href="#i-download"/></svg>JSON</button>
+          <button type="button" class="btn btn-mini btn-mini-quiet" id="reset"><svg class="icon"><use href="#i-reset"/></svg>重置</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section wrap" id="insights">
+    <header class="sec-head reveal">
+      <p class="eyebrow">03 · 数据图谱</p>
+      <h2>把 60 个格子，<span class="grad">变成一眼看懂的图形。</span></h2>
+      <p class="lead">两处最容易看错的地方：续航口径不同，以及把「没写」当成「没有」。这两张图先把它们分开。</p>
+    </header>
+    <div class="insight-grid">
+      <article class="card insight-card insight-range reveal">
+        <div class="insight-head">
+          <div>
+            <p class="card-kicker">续航口径图谱</p>
+            <h3>同样叫续航，用的不是同一把尺子。</h3>
+          </div>
+          <span class="chip chip-warn">不跨组比较</span>
+        </div>
+        <div class="range-chart" id="rangeChart"></div>
+        <p class="insight-note">SU7 与 L6 使用 CLTC；EX30 与 Polestar 2 国际站使用 WLTP。L6 为增程车，300 km 是 CLTC 纯电续航，官方另写综合续航 1250 km。</p>
+      </article>
+      <article class="card insight-card insight-cover reveal" style="--d:100ms">
+        <div class="insight-head">
+          <div>
+            <p class="card-kicker">核验覆盖</p>
+            <h3>32 格有官方原文，28 格留空。</h3>
+          </div>
+        </div>
+        <div class="cover-body">
+          <div class="ring" style="--p:53.33"><div class="ring-in"><strong>32</strong><span>/ 60 格</span></div></div>
+          <div class="cover-cars" id="coverCars"></div>
+        </div>
+        <p class="insight-note">未写 ≠ 没有。缺数据的车型不计该项得分，覆盖率单独列出，避免「官网写得少」反而吃亏。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section wrap" id="quote">
+    <header class="sec-head reveal">
+      <p class="eyebrow">04 · 落地价</p>
+      <h2>把报价单，<span class="grad">拆成看得懂的几行。</span></h2>
+      <p class="lead">车价、选装、优惠、购置税、保险与上牌，逐项写清。新能源购置税减半，减税额封顶 1.5 万元。</p>
+    </header>
+    <div class="quote-grid reveal">
+      <form class="form-card" id="quoteForm" novalidate autocomplete="off">
+        <div class="form-section">
+          <label class="field-label" for="qCar">车型</label>
+          <div class="select-wrap">
+            <select id="qCar"></select>
+            <svg class="icon"><use href="#i-chevron"/></svg>
+          </div>
+          <p class="field-hint" id="qHint"></p>
+        </div>
+
+        <div class="form-section">
+          <label class="field-label" for="qBase">车价（未含选装）</label>
+          <div class="money-input"><span>¥</span><input type="number" id="qBase" min="0" step="100" inputmode="numeric" placeholder="按官方报价填写"></div>
+        </div>
+
+        <div class="form-section">
+          <div class="field-row-head">
+            <span class="field-label">选装</span>
+            <button type="button" class="link-btn" id="qAdd"><svg class="icon"><use href="#i-plus"/></svg>添加选装</button>
+          </div>
+          <div class="opts" id="qOpts"></div>
+        </div>
+
+        <div class="form-section">
+          <span class="field-label">其他费用</span>
+          <div class="field-grid-4">
+            <label for="q-discount"><span>优惠</span><div class="money-input money-input-sm"><span>¥</span><input type="number" id="q-discount" min="0" step="100" inputmode="numeric" value="0"></div></label>
+            <label for="q-insurance"><span>保险</span><div class="money-input money-input-sm"><span>¥</span><input type="number" id="q-insurance" min="0" step="100" inputmode="numeric" value="0"></div></label>
+            <label for="q-plate"><span>上牌</span><div class="money-input money-input-sm"><span>¥</span><input type="number" id="q-plate" min="0" step="100" inputmode="numeric" value="0"></div></label>
+            <label for="q-other"><span>其他</span><div class="money-input money-input-sm"><span>¥</span><input type="number" id="q-other" min="0" step="100" inputmode="numeric" value="0"></div></label>
+          </div>
+        </div>
+
+        <div class="form-section tax-box">
+          <div class="tax-row">
+            <div>
+              <p class="field-label">购置税</p>
+              <p class="field-hint">2026–2027 年新能源汽车减半征收，每辆减税额不超过 1.5 万元。</p>
+            </div>
+            <label class="switch-label" for="qHalf">
+              <span>新能源减半</span>
+              <span class="switch"><input type="checkbox" id="qHalf"><i aria-hidden="true"></i></span>
+            </label>
+          </div>
+          <div class="tax-rate-row">
+            <label for="qRate">税率</label>
+            <div class="suffix-input"><input type="number" id="qRate" min="0" max="20" step="0.5" inputmode="decimal"><span>%</span></div>
+            <span class="field-hint">默认 10%，以税务机关核定为准；计税价按含税价 ÷ 1.13 换算（推断）。</span>
+          </div>
+        </div>
+      </form>
+
+      <aside class="receipt" aria-label="落地价估算结果">
+        <div class="receipt-head">
+          <div>
+            <p class="receipt-kicker">落地价估算 <span class="chip chip-soft">参考值</span></p>
+            <p class="receipt-car" id="qCarName">小米 SU7（新一代）</p>
+          </div>
+          <span class="receipt-stamp">ESTIMATE</span>
+        </div>
+        <div class="receipt-total">
+          <span class="receipt-yen">¥</span><strong id="qTotal">0</strong>
+        </div>
+        <p class="warn" id="qWarn" role="status" aria-live="polite"></p>
+        <div class="mix-bar" id="qMix" aria-hidden="true"><i class="mix-car"></i><i class="mix-tax"></i><i class="mix-fee"></i></div>
+        <div class="mix-legend" id="qMixLegend"></div>
+        <div class="receipt-lines" id="qLines"></div>
+        <p class="receipt-foot">价格以官方为准；本页只做估算，不构成购车建议。减半规则依据 2023 年第 10 号公告，<a href="#src-tax">查看出处</a>。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section class="section wrap" id="world">
+    <header class="sec-head reveal">
+      <p class="eyebrow">05 · 参考坐标系</p>
+      <h2>把参数放回全球语境，<span class="grad">再做判断。</span></h2>
+      <p class="lead">同一台车在不同市场用不同口径、不同车机生态。下面是我们采用的外部参照，以及直接移植了机制的 GitHub 开源项目。</p>
+    </header>
+
+    <div class="world-grid" id="globalRefs">
+      <a class="card ref-card reveal" href="https://ev-database.org/" target="_blank" rel="noopener noreferrer">
+        <span class="ref-no">G1</span>
+        <h3>续航口径</h3>
+        <p>CLTC、WLTP、EPA 是不同测试循环，不能直接横比。本页遇到跨口径的续航维度会跳过计分，不换算、不硬比。</p>
+        <span class="ref-links">EV Database <svg class="icon"><use href="#i-external"/></svg> · fueleconomy.gov</span>
+      </a>
+      <a class="card ref-card reveal" style="--d:70ms" href="https://www.euroncap.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ref-no">G2</span>
+        <h3>安全与辅助驾驶</h3>
+        <p>本页只记录官方写明的硬件与算力，不把「有激光雷达」等同于安全评级；独立碰撞与辅助驾驶测试可查 Euro NCAP。</p>
+        <span class="ref-links">Euro NCAP <svg class="icon"><use href="#i-external"/></svg></span>
+      </a>
+      <a class="card ref-card reveal" style="--d:140ms" href="https://www.apple.com/ios/carplay/" target="_blank" rel="noopener noreferrer">
+        <span class="ref-no">G3</span>
+        <h3>手机与车机生态</h3>
+        <p>CarPlay、Android Auto、Google built-in、Android Automotive OS 是不同层级的生态。表里按官方原文记录，不混写。</p>
+        <span class="ref-links">Apple CarPlay <svg class="icon"><use href="#i-external"/></svg> · Android Auto</span>
+      </a>
+    </div>
+
+    <div class="repo-head reveal">
+      <div>
+        <p class="eyebrow">开源底座 · GITHUB</p>
+        <h3>不从零造轮子，把成熟机制搬进这套工具。</h3>
+      </div>
+      <p>从 15 个候选项目里筛出 6 个直接采用或移植机制的项目。Star 数与许可证核验于 2026-12-17。</p>
+    </div>
+    <div class="repo-grid" id="repoGrid">
+      <a class="card repo-card reveal" href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer">
+        <div class="repo-top"><span class="repo-ico"><svg class="icon"><use href="#i-code"/></svg></span><span class="repo-name">microsoft/<b>playwright</b></span><span class="repo-star"><svg class="icon"><use href="#i-star"/></svg>102.7k</span></div>
+        <p>用真实浏览器跑交互、390px 宽度与页面结构回归测试。</p>
+        <div class="repo-meta"><span>Apache-2.0</span><span>自动测试</span><span class="repo-go">GitHub <svg class="icon"><use href="#i-external"/></svg></span></div>
+      </a>
+      <a class="card repo-card reveal" style="--d:60ms" href="https://github.com/chartjs/Chart.js" target="_blank" rel="noopener noreferrer">
+        <div class="repo-top"><span class="repo-ico"><svg class="icon"><use href="#i-code"/></svg></span><span class="repo-name">chartjs/<b>Chart.js</b></span><span class="repo-star"><svg class="icon"><use href="#i-star"/></svg>67.9k</span></div>
+        <p>雷达图缺值断开，不把没写的参数画成 0 分。</p>
+        <div class="repo-meta"><span>MIT</span><span>可视图表</span><span class="repo-go">GitHub <svg class="icon"><use href="#i-external"/></svg></span></div>
+      </a>
+      <a class="card repo-card reveal" style="--d:120ms" href="https://github.com/dgtlmoon/changedetection.io" target="_blank" rel="noopener noreferrer">
+        <div class="repo-top"><span class="repo-ico"><svg class="icon"><use href="#i-code"/></svg></span><span class="repo-name">dgtlmoon/<b>changedetection.io</b></span><span class="repo-star"><svg class="icon"><use href="#i-star"/></svg>36.5k</span></div>
+        <p>监控官方配置页变化，参数变了再更新版本。</p>
+        <div class="repo-meta"><span>Apache-2.0</span><span>更新机制</span><span class="repo-go">GitHub <svg class="icon"><use href="#i-external"/></svg></span></div>
+      </a>
+      <a class="card repo-card reveal" href="https://github.com/ajv-validator/ajv" target="_blank" rel="noopener noreferrer">
+        <div class="repo-top"><span class="repo-ico"><svg class="icon"><use href="#i-code"/></svg></span><span class="repo-name">ajv-validator/<b>ajv</b></span><span class="repo-star"><svg class="icon"><use href="#i-star"/></svg>14.9k</span></div>
+        <p>JSON Schema 校验：有值必须带出处和日期，否则拒收。</p>
+        <div class="repo-meta"><span>MIT</span><span>数据校验</span><span class="repo-go">GitHub <svg class="icon"><use href="#i-external"/></svg></span></div>
+      </a>
+      <a class="card repo-card reveal" style="--d:60ms" href="https://github.com/mholt/PapaParse" target="_blank" rel="noopener noreferrer">
+        <div class="repo-top"><span class="repo-ico"><svg class="icon"><use href="#i-code"/></svg></span><span class="repo-name">mholt/<b>PapaParse</b></span><span class="repo-star"><svg class="icon"><use href="#i-star"/></svg>13.6k</span></div>
+        <p>CSV 导出里的中文、逗号、引号能原样读回。</p>
+        <div class="repo-meta"><span>MIT</span><span>导出</span><span class="repo-go">GitHub <svg class="icon"><use href="#i-external"/></svg></span></div>
+      </a>
+      <a class="card repo-card reveal" style="--d:120ms" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">
+        <div class="repo-top"><span class="repo-ico"><svg class="icon"><use href="#i-code"/></svg></span><span class="repo-name">dequelabs/<b>axe-core</b></span><span class="repo-star"><svg class="icon"><use href="#i-star"/></svg>8.0k</span></div>
+        <p>自动化可访问性检查：对比度、键盘焦点与语义结构。</p>
+        <div class="repo-meta"><span>MPL-2.0</span><span>可访问性</span><span class="repo-go">GitHub <svg class="icon"><use href="#i-external"/></svg></span></div>
+      </a>
+    </div>
+    <p class="more-link reveal"><a href="report.html#repos">查看 15 个项目的完整评分与实测记录 <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+  </section>
+
+  <!-- METHOD -->
+  <section class="section wrap" id="method">
+    <header class="sec-head reveal">
+      <p class="eyebrow">06 · 方法与计划</p>
+      <h2>先让数据可信，<span class="grad">再让产品成立。</span></h2>
+      <p class="lead">这套工具只卖「整理、计算和更新」，不卖数据担保，也不替你决定买哪台。</p>
+    </header>
+
+    <div class="principle-grid">
+      <article class="card principle reveal">
+        <span class="principle-no">01</span>
+        <h3>一格 = 值 + 原文 + 链接 + 日期</h3>
+        <p>少了任何一项，这格就不该显示数值。60 个格子已逐格和官网快照比对。</p>
+        <div class="mini-proof" aria-hidden="true"><b>902 km</b><span>「CLTC续航里程最长可达902km」</span><em>2026-12-17 · 官方页</em></div>
+      </article>
+      <article class="card principle reveal" style="--d:70ms">
+        <span class="principle-no">02</span>
+        <h3>缺值 ≠ 0</h3>
+        <p>没写的参数不计分，覆盖率单独显示，避免「官网写得少」的车被压低排名。</p>
+        <div class="mini-bars" aria-hidden="true"><span><i style="width:72%"></i><b>价格</b></span><span><i style="width:100%"></i><b>续航</b></span><span class="dim"><i style="width:18%"></i><b>待核验</b></span></div>
+      </article>
+      <article class="card principle reveal" style="--d:140ms">
+        <span class="principle-no">03</span>
+        <h3>口径不同，不打分</h3>
+        <p>CLTC 与 WLTP、纯电续航与增程纯电续航，遇到不同口径直接跳过，不硬凑排名。</p>
+        <div class="mini-skip" aria-hidden="true"><span>CLTC 902 km</span><b>不计分</b><span>WLTP 659 km</span></div>
+      </article>
+      <article class="card principle reveal" style="--d:210ms">
+        <span class="principle-no">04</span>
+        <h3>价格以官方为准</h3>
+        <p>国际站没有人民币价格就留空；落地价公式公开，税率与换算标注为建议值和推断。</p>
+        <div class="mini-proof mini-proof-warn" aria-hidden="true"><b>待核验</b><span>国际站无人民币价格</span><em>不预填、不猜测</em></div>
+      </article>
+    </div>
+
+    <div class="plan-wrap reveal">
+      <div class="plan-head">
+        <div>
+          <p class="card-kicker">产品方案 · 验证期</p>
+          <h3>三档交付，先验证是否有人愿意为「口径一致 + 算清落地价」付费。</h3>
+        </div>
+        <span class="chip chip-soft">建议价 · 未上架</span>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <p class="tier-name">A · 对比表</p>
+          <p class="tier-price"><span>¥</span>19.9</p>
+          <p class="tier-desc">3–5 款车的 PDF / 图片对比表，附逐格出处清单。</p>
+        </article>
+        <article class="tier tier-featured">
+          <p class="tier-name">B · 对比表 + 计算器 <span class="chip chip-soft">当前原型</span></p>
+          <p class="tier-price"><span>¥</span>39.9</p>
+          <p class="tier-desc">A 的全部内容，加可调权重网页、落地价计算器与 CSV / Markdown / JSON 导出。</p>
+        </article>
+        <article class="tier">
+          <p class="tier-name">C · 含 90 天更新</p>
+          <p class="tier-price"><span>¥</span>69</p>
+          <p class="tier-desc">B 的全部内容，加 90 天内 2 次官方参数更新与新增 2 款车。</p>
+        </article>
+      </div>
+      <details class="blueprint">
+        <summary><span>展开 7 天验证与产品边界</span><svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="blueprint-body">
+          <div>
+            <h4>7 天验证</h4>
+            <ol class="timeline">
+              <li class="done"><b>D1</b><span>4 款样板车与逐格核验底座已完成，共 5 个官方出处。</span></li>
+              <li><b>D2–D3</b><span>用本页工具截图写 3 条选车笔记，由主理人本人发布。</span></li>
+              <li><b>D4–D5</b><span>整理评论区问题补 FAQ，起草 39.9 元档商品说明。</span></li>
+              <li><b>D6–D7</b><span>对照成功线 / 止损线决定是否继续：3 条笔记合计收藏 ≥ 150，或主动购买咨询 ≥ 5 条。</span></li>
+            </ol>
+          </div>
+          <div>
+            <h4>边界</h4>
+            <ul class="boundaries">
+              <li>不做「推荐买哪台」的结论，不收厂商推广费。</li>
+              <li>不承诺经销商报价、优惠或金融贴息。</li>
+              <li>不用品牌 logo 与官方图片，车型名仅作指称。</li>
+              <li>数据只存在本机浏览器，不收集手机号与购车信息。</li>
+              <li>国际站参数不代表中国大陆配置，表内已标注。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="sources-wrap reveal">
+      <div class="sources-head">
+        <h3>官方出处</h3>
+        <p>全部采集于 2026-12-17（上海时间），原始页面文字快照存于 GitHub 仓库 <code>sources/snapshots/</code>。</p>
+      </div>
+      <ol class="sources" id="sources"></ol>
+      <p class="more-link"><a href="report.html">阅读完整方法与 11 节验证报告 <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <strong>座舱横评</strong>
+        <p>方向 28 · 新能源选车 / 智能座舱横评与选配计算器</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#glance">速览</a>
+      <a href="#lab">工作台</a>
+      <a href="#quote">落地价</a>
+      <a href="report.html">完整报告</a>
+      <a href="https://github.com/wulinjun007/sidebiz-28-ev-cockpit-configurator" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#i-external"/></svg></a>
+    </div>
+    <div class="footer-legal">
+      <p>数据版本 2026-12-17 · 参数仅摘自官方公开页面，价格以官方为准，本页不构成购车建议。车型名称只作指称，商标归各自所有者。</p>
+      <p>页内座舱照片为 AI 生成示意图，已在图片上标注，不代表任何品牌实物。界面与动效参考 Apple HIG、Radix Primitives、shadcn/ui、Motion、Lucide 与 axe-core 的公开实践。</p>
+      <p class="footer-copy">© 2026 座舱横评 · 代码 MIT</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="proof-dialog" id="proofDialog" aria-labelledby="proofTitle">
+  <div class="proof-head">
+    <div>
+      <p class="card-kicker" id="proofKicker">官方原文</p>
+      <h3 id="proofTitle">参数出处</h3>
+    </div>
+    <button type="button" class="icon-btn" id="proofClose" aria-label="关闭出处详情"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="proof-value" id="proofValue"></div>
+  <blockquote class="proof-quote" id="proofQuote"></blockquote>
+  <p class="proof-note" id="proofNote"></p>
+  <div class="proof-foot" id="proofFoot"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/cars.js"></script>
+<script src="lib/compare-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
